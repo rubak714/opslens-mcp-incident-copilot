@@ -47,6 +47,45 @@ already in the data, and nobody could see whether it can investigate.
 
 **Price:** the caller has more work.
 
+### 5. A local model
+
+**Alternatives:** a hosted model, which is faster and probably better.
+
+**Choice:** Qwen3 with 4 billion parameters through Ollama. No key, no costs, and incident data stays on the
+computer, which matters to a company.
+
+**Price:** one to two minutes for one incident without a graphics card, and more wrong answers.
+
+**Reconsider when:** a company already has an approved provider. Only `opslens/model.py` would change.
+
+### 6. A plain loop instead of an agent framework
+
+**Alternatives:** LangGraph or a similar library.
+
+**Choice:** about 20 lines in `opslens/agent.py`. Everybody can read where a request is stopped.
+
+**Price:** no ready-made parts for pausing, or for several agents.
+
+**Reconsider when:** a person should approve steps in the middle of a run.
+
+### 7. OpsLens has its own list of allowed tools
+
+**Alternatives:** trust the list that the server offers.
+
+**Choice:** a second list in the agent. If somebody adds a tool that restarts a service, the agent cannot
+use it. A [test](../tests/test_agent.py) tries exactly that.
+
+**Price:** a new tool has to be added in two places.
+
+### 8. Fixed rules as the opponent
+
+**Alternatives:** show only the results of the agent.
+
+**Choice:** four fixed rules get the same observations. Without this comparison, nobody can say whether the
+model is worth its time.
+
+**Price:** the comparison can turn out badly for the model. It stays on the page anyway.
+
 ## Made by Rubaiya
 
 Open. The project plan asks for three of them. A copy of these lines for each one is enough:

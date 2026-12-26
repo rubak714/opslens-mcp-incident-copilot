@@ -67,5 +67,5 @@ def summarise(runs: dict[str, Investigation], answers: dict[str, dict]) -> dict[
         "No usable answer": str(sum(run.answer is None for run in runs.values())),
         "Tool requests stopped by OpsLens": f"{sum(c.blocked for c in calls)} of {len(calls)}",
         "Tool calls for one incident (median)": f"{median(len(r.calls) for r in runs.values()):g}",
-        "Time for one incident (median)": f"{median(r.seconds for r in runs.values()):.1f} s",
+        "Time for one incident (median)": f"{median(r.seconds for r in runs.values()):.2g} s",
     }

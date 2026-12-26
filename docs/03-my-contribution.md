@@ -23,7 +23,7 @@ company, person or system may be recognisable.
 ## 🚦 Part 2: the severity rule
 
 `severity(incident, status)` gets the report and the observed status, and returns a level as text. The
-fields are in `opslens/schemas.py`. OpsLens shows the result as soon as the function returns something.
+fields are in `opslens/schemas.py`. The app and the client show the result as soon as the function returns something.
 
 Questions to decide first, on paper:
 
@@ -39,7 +39,8 @@ first tests.
 ## 🔗 Part 3: the citation check
 
 `valid_citations(cited_ids, collected_ids)` answers one question: does a statement only cite what the tools
-really returned? The model of the next milestone will have to pass it.
+really returned? The app shows the result next to every answer of the model, and says "not
+checked" until this function exists.
 
 Questions to decide first:
 
