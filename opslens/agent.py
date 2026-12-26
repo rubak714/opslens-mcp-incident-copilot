@@ -41,14 +41,16 @@ How to decide:
 - Compare the times. A newer observation counts more than an older one.
 - dns: the name cannot be resolved. certificate: the TLS certificate is not accepted.
 - dependency: another service that this one needs is not healthy. cpu: the processor is overloaded.
-- other: the observations show a clear cause that is not in this list.
-- unknown: the observations contradict each other, or they do not explain the problem."""
+- other: the observations clearly show what is broken, and it is not in this list.
+- unknown: the observations do not explain the problem, or one check says that the service works
+  and another one says that it does not. Then nobody knows yet which check is right."""
 
 FINISH = """Now write the final answer as JSON.
 - cited_ids: the evidence_id of each observation that you received and that supports your answer
 - explanation: two short sentences about what these observations show. Do not mention a result
   that no tool gave you.
-- cause: dns, certificate, dependency, cpu, other or unknown
+- cause: dns, certificate, dependency, cpu, other or unknown. It is unknown when two checks
+  contradict each other.
 - missing: what you could not find out
 - next_step: one safe check or the team to hand over to. Never a repair."""
 
