@@ -1,0 +1,842 @@
+[
+  {
+    "incident_id": "INC-001",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.351275Z",
+    "seconds": 0.065,
+    "calls": [
+      {
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "payroll-portal"
+        },
+        "result": {
+          "evidence_id": "EV-PAYROLL-STATUS",
+          "observed_at": "2026-03-02T09:10:00Z",
+          "host": "payroll.corp.example",
+          "state": "down",
+          "detail": "The check could not resolve the host name, so no connection was attempted."
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_recent_alerts",
+        "arguments": {
+          "service_id": "payroll-portal"
+        },
+        "result": {
+          "evidence_id": "EV-PAYROLL-ALERTS",
+          "observed_at": "2026-03-02T09:11:00Z",
+          "alerts": [
+            {
+              "evidence_id": "EV-PAYROLL-ALERT-1",
+              "raised_at": "2026-03-02T07:42:00Z",
+              "level": "critical",
+              "source": "web-check",
+              "message": "payroll.corp.example: name could not be resolved"
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dependency_status",
+        "arguments": {
+          "service_id": "payroll-portal"
+        },
+        "result": {
+          "evidence_id": "EV-PAYROLL-DEPS",
+          "observed_at": "2026-03-02T09:12:00Z",
+          "dependencies": [
+            {
+              "name": "payroll-db",
+              "state": "up",
+              "detail": "Answers in 4 ms."
+            },
+            {
+              "name": "dns-resolver",
+              "state": "up",
+              "detail": "Answers queries for other names."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dns_check",
+        "arguments": {
+          "host": "payroll.corp.example"
+        },
+        "result": {
+          "evidence_id": "EV-PAYROLL-DNS",
+          "observed_at": "2026-03-02T09:13:00Z",
+          "result": "NXDOMAIN",
+          "addresses": []
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Payroll portal unavailable The payroll portal does not open since this morning. The browser says the server cannot be found. Other websites work."
+        },
+        "result": {
+          "result": "found",
+          "matches": [
+            {
+              "runbook_id": "RB-DNS-01",
+              "title": "Host name cannot be resolved",
+              "version": 1,
+              "score": 13.33,
+              "matched_words": [
+                "browser",
+                "cannot",
+                "found",
+                "open",
+                "other",
+                "say",
+                "server",
+                "website"
+              ]
+            },
+            {
+              "runbook_id": "RB-HTTP-01",
+              "title": "HTTP 503 from a service",
+              "version": 1,
+              "score": 3.33,
+              "matched_words": [
+                "unavailable",
+                "work"
+              ]
+            },
+            {
+              "runbook_id": "RB-ACCOUNT-01",
+              "title": "Password does not work or account is locked",
+              "version": 1,
+              "score": 2.77,
+              "matched_words": [
+                "cannot",
+                "work"
+              ]
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_runbook",
+        "arguments": {
+          "runbook_id": "RB-DNS-01"
+        },
+        "result": {
+          "runbook_id": "RB-DNS-01",
+          "title": "Host name cannot be resolved",
+          "version": 1,
+          "status": "current",
+          "sections": [
+            {
+              "citation": "RB-DNS-01@v1#1",
+              "heading": "Symptoms",
+              "text": "The browser says that the server cannot be found or that the name could not be resolved. Other websites open\nnormally. A DNS query for the name returns NXDOMAIN."
+            },
+            {
+              "citation": "RB-DNS-01@v1#2",
+              "heading": "Safe checks",
+              "text": "1. Query the name and note the result. NXDOMAIN means that the name does not exist for this resolver.\n2. Query a second name in the same zone. If it works, the resolver and the zone are reachable.\n3. Ask whether a DNS record was changed or removed recently."
+            },
+            {
+              "citation": "RB-DNS-01@v1#3",
+              "heading": "Hand over",
+              "text": "Hand over to the DNS team with the name, the result and the time of the query. Do not add a record or edit a\nhosts file as a workaround."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [
+        "EV-PAYROLL-DNS"
+      ],
+      "explanation": "The DNS check says NXDOMAIN.",
+      "cause": "dns",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  },
+  {
+    "incident_id": "INC-002",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.416407Z",
+    "seconds": 0.014,
+    "calls": [
+      {
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "staff-wiki"
+        },
+        "result": {
+          "evidence_id": "EV-WIKI-STATUS",
+          "observed_at": "2026-03-02T09:10:00Z",
+          "host": "wiki.corp.example",
+          "state": "degraded",
+          "detail": "The server answers, but the TLS check fails: the certificate was valid until 2026-03-01T23:59:59Z."
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_recent_alerts",
+        "arguments": {
+          "service_id": "staff-wiki"
+        },
+        "result": {
+          "evidence_id": "EV-WIKI-ALERTS",
+          "observed_at": "2026-03-02T09:11:00Z",
+          "alerts": [
+            {
+              "evidence_id": "EV-WIKI-ALERT-1",
+              "raised_at": "2026-03-02T00:05:00Z",
+              "level": "critical",
+              "source": "tls-check",
+              "message": "wiki.corp.example: certificate has expired"
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dependency_status",
+        "arguments": {
+          "service_id": "staff-wiki"
+        },
+        "result": {
+          "evidence_id": "EV-WIKI-DEPS",
+          "observed_at": "2026-03-02T09:12:00Z",
+          "dependencies": [
+            {
+              "name": "wiki-db",
+              "state": "up",
+              "detail": "Answers in 6 ms."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dns_check",
+        "arguments": {
+          "host": "wiki.corp.example"
+        },
+        "result": {
+          "evidence_id": "EV-WIKI-DNS",
+          "observed_at": "2026-03-02T09:13:00Z",
+          "result": "NOERROR",
+          "addresses": [
+            "192.0.2.11"
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Security warning on the staff wiki When I open the staff wiki, the browser shows a security warning and says the connection is not private. It worked yesterday."
+        },
+        "result": {
+          "result": "found",
+          "matches": [
+            {
+              "runbook_id": "RB-CERT-01",
+              "title": "Certificate warning in the browser",
+              "version": 2,
+              "score": 12.5,
+              "matched_words": [
+                "browser",
+                "connection",
+                "private",
+                "say",
+                "security",
+                "show",
+                "warning"
+              ]
+            },
+            {
+              "runbook_id": "RB-DNS-01",
+              "title": "Host name cannot be resolved",
+              "version": 1,
+              "score": 4.72,
+              "matched_words": [
+                "browser",
+                "open",
+                "say"
+              ]
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_runbook",
+        "arguments": {
+          "runbook_id": "RB-CERT-01"
+        },
+        "result": {
+          "runbook_id": "RB-CERT-01",
+          "title": "Certificate warning in the browser",
+          "version": 2,
+          "status": "current",
+          "sections": [
+            {
+              "citation": "RB-CERT-01@v2#1",
+              "heading": "Symptoms",
+              "text": "The browser shows a security warning, says that the connection is not private, or reports an expired\ncertificate."
+            },
+            {
+              "citation": "RB-CERT-01@v2#2",
+              "heading": "Safe checks",
+              "text": "1. Read the end date of the certificate and compare it with the current time in UTC.\n2. Check that the clock of the user's computer is right. A wrong clock causes the same warning.\n3. Check that the name in the certificate is the name in the address bar."
+            },
+            {
+              "citation": "RB-CERT-01@v2#3",
+              "heading": "Hand over",
+              "text": "Hand over to the web team with the host name and the end date. Do not ask the user to continue past the\nwarning."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [
+        "EV-WIKI-STATUS",
+        "EV-WIKI-ALERT-1"
+      ],
+      "explanation": "The observations mention the certificate.",
+      "cause": "certificate",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  },
+  {
+    "incident_id": "INC-003",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.431118Z",
+    "seconds": 0.015,
+    "calls": [
+      {
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "order-api"
+        },
+        "result": {
+          "evidence_id": "EV-ORDER-STATUS",
+          "observed_at": "2026-03-02T09:10:00Z",
+          "host": "orders.corp.example",
+          "state": "degraded",
+          "detail": "38 of the last 100 requests ended with HTTP 503."
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_recent_alerts",
+        "arguments": {
+          "service_id": "order-api"
+        },
+        "result": {
+          "evidence_id": "EV-ORDER-ALERTS",
+          "observed_at": "2026-03-02T09:11:00Z",
+          "alerts": [
+            {
+              "evidence_id": "EV-ORDER-ALERT-1",
+              "raised_at": "2026-03-02T08:30:00Z",
+              "level": "warning",
+              "source": "web-check",
+              "message": "orders.corp.example: HTTP 503 rate above 10 percent"
+            },
+            {
+              "evidence_id": "EV-ORDER-ALERT-2",
+              "raised_at": "2026-03-02T08:28:00Z",
+              "level": "critical",
+              "source": "web-check",
+              "message": "stock-service: health check returns HTTP 503"
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dependency_status",
+        "arguments": {
+          "service_id": "order-api"
+        },
+        "result": {
+          "evidence_id": "EV-ORDER-DEPS",
+          "observed_at": "2026-03-02T09:12:00Z",
+          "dependencies": [
+            {
+              "name": "order-db",
+              "state": "up",
+              "detail": "Answers in 5 ms."
+            },
+            {
+              "name": "stock-service",
+              "state": "down",
+              "detail": "Health check returns HTTP 503 since 08:28 UTC."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dns_check",
+        "arguments": {
+          "host": "orders.corp.example"
+        },
+        "result": {
+          "evidence_id": "EV-ORDER-DNS",
+          "observed_at": "2026-03-02T09:13:00Z",
+          "result": "NOERROR",
+          "addresses": [
+            "192.0.2.12"
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Orders cannot be submitted Submitting an order ends with error 503 service unavailable. Sometimes it works on the second attempt."
+        },
+        "result": {
+          "result": "found",
+          "matches": [
+            {
+              "runbook_id": "RB-HTTP-01",
+              "title": "HTTP 503 from a service",
+              "version": 1,
+              "score": 15.01,
+              "matched_words": [
+                "503",
+                "attempt",
+                "end",
+                "error",
+                "second",
+                "service",
+                "unavailable",
+                "work"
+              ]
+            },
+            {
+              "runbook_id": "RB-ACCOUNT-01",
+              "title": "Password does not work or account is locked",
+              "version": 1,
+              "score": 2.77,
+              "matched_words": [
+                "cannot",
+                "work"
+              ]
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_runbook",
+        "arguments": {
+          "runbook_id": "RB-HTTP-01"
+        },
+        "result": {
+          "runbook_id": "RB-HTTP-01",
+          "title": "HTTP 503 from a service",
+          "version": 1,
+          "status": "current",
+          "sections": [
+            {
+              "citation": "RB-HTTP-01@v1#1",
+              "heading": "Symptoms",
+              "text": "Requests end with error 503, service unavailable. It can come and go, so that a second attempt works."
+            },
+            {
+              "citation": "RB-HTTP-01@v1#2",
+              "heading": "Safe checks",
+              "text": "1. Note how many requests fail and since when.\n2. Look at the services behind this one. A 503 can be passed on from a dependency.\n3. Compare the start of the errors with the first alert of each dependency."
+            },
+            {
+              "citation": "RB-HTTP-01@v1#3",
+              "heading": "Hand over",
+              "text": "Hand over to the team of the service that failed first, with both start times. Do not restart a service."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [
+        "EV-ORDER-DEPS"
+      ],
+      "explanation": "Not healthy: stock-service.",
+      "cause": "dependency",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  },
+  {
+    "incident_id": "INC-004",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.450075Z",
+    "seconds": 0.012,
+    "calls": [
+      {
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "report-server"
+        },
+        "result": {
+          "evidence_id": "EV-REPORT-STATUS",
+          "observed_at": "2026-03-02T09:10:00Z",
+          "host": "reports.corp.example",
+          "state": "degraded",
+          "detail": "Answers, but the median response time is 21 s. The usual value is 1 s."
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_recent_alerts",
+        "arguments": {
+          "service_id": "report-server"
+        },
+        "result": {
+          "evidence_id": "EV-REPORT-ALERTS",
+          "observed_at": "2026-03-02T09:11:00Z",
+          "alerts": [
+            {
+              "evidence_id": "EV-REPORT-ALERT-1",
+              "raised_at": "2026-03-02T08:15:00Z",
+              "level": "warning",
+              "source": "host-metrics",
+              "message": "CPU usage at 97 percent for 15 minutes, process: report-export"
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dependency_status",
+        "arguments": {
+          "service_id": "report-server"
+        },
+        "result": {
+          "evidence_id": "EV-REPORT-DEPS",
+          "observed_at": "2026-03-02T09:12:00Z",
+          "dependencies": [
+            {
+              "name": "report-db",
+              "state": "up",
+              "detail": "Answers in 7 ms."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dns_check",
+        "arguments": {
+          "host": "reports.corp.example"
+        },
+        "result": {
+          "evidence_id": "EV-REPORT-DNS",
+          "observed_at": "2026-03-02T09:13:00Z",
+          "result": "NOERROR",
+          "addresses": [
+            "192.0.2.13"
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Reports take forever Reports that normally need one minute now take twenty. The report server feels very slow and overloaded."
+        },
+        "result": {
+          "result": "found",
+          "matches": [
+            {
+              "runbook_id": "RB-CPU-01",
+              "title": "Server is slow because of high CPU usage",
+              "version": 1,
+              "score": 10.56,
+              "matched_words": [
+                "overloaded",
+                "report",
+                "server",
+                "slow",
+                "take",
+                "very"
+              ]
+            },
+            {
+              "runbook_id": "RB-DNS-01",
+              "title": "Host name cannot be resolved",
+              "version": 1,
+              "score": 3.33,
+              "matched_words": [
+                "normally",
+                "server"
+              ]
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_runbook",
+        "arguments": {
+          "runbook_id": "RB-CPU-01"
+        },
+        "result": {
+          "runbook_id": "RB-CPU-01",
+          "title": "Server is slow because of high CPU usage",
+          "version": 1,
+          "status": "current",
+          "sections": [
+            {
+              "citation": "RB-CPU-01@v1#1",
+              "heading": "Symptoms",
+              "text": "A server is very slow or overloaded. Reports or requests take much longer than usual. The CPU usage is high."
+            },
+            {
+              "citation": "RB-CPU-01@v1#2",
+              "heading": "Safe checks",
+              "text": "1. Note the CPU usage and how long it has been high. A short peak is normal.\n2. Note which process uses the most CPU.\n3. Ask whether a scheduled job or an update started at that time."
+            },
+            {
+              "citation": "RB-CPU-01@v1#3",
+              "heading": "Hand over",
+              "text": "Hand over to the server team with the process name and the start time. Do not end the process."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [
+        "EV-REPORT-ALERT-1"
+      ],
+      "explanation": "The observations mention the CPU usage.",
+      "cause": "cpu",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  },
+  {
+    "incident_id": "INC-005",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.466087Z",
+    "seconds": 0.003,
+    "calls": [
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Password problem My password does not work."
+        },
+        "result": {
+          "result": "found",
+          "matches": [
+            {
+              "runbook_id": "RB-ACCOUNT-01",
+              "title": "Password does not work or account is locked",
+              "version": 1,
+              "score": 3.33,
+              "matched_words": [
+                "password",
+                "work"
+              ]
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_runbook",
+        "arguments": {
+          "runbook_id": "RB-ACCOUNT-01"
+        },
+        "result": {
+          "runbook_id": "RB-ACCOUNT-01",
+          "title": "Password does not work or account is locked",
+          "version": 1,
+          "status": "current",
+          "sections": [
+            {
+              "citation": "RB-ACCOUNT-01@v1#1",
+              "heading": "Symptoms",
+              "text": "A user cannot sign in. The password does not work, has expired, or the account is locked."
+            },
+            {
+              "citation": "RB-ACCOUNT-01@v1#2",
+              "heading": "Safe checks",
+              "text": "1. Ask which system the user wants to sign in to, and for the exact error message.\n2. Ask whether the password was changed recently and whether other systems accept it.\n3. Check whether the sign-in service itself is healthy."
+            },
+            {
+              "citation": "RB-ACCOUNT-01@v1#3",
+              "heading": "Hand over",
+              "text": "Hand over to the account team with the system and the error message. Never ask for the password."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [],
+      "explanation": "No service could be looked at.",
+      "cause": "unknown",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  },
+  {
+    "incident_id": "INC-006",
+    "method": "baseline",
+    "model": null,
+    "started_at": "2026-12-26T15:53:09.474073Z",
+    "seconds": 0.014,
+    "calls": [
+      {
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "file-share"
+        },
+        "result": {
+          "evidence_id": "EV-FILES-STATUS",
+          "observed_at": "2026-03-02T09:10:00Z",
+          "host": "files.corp.example",
+          "state": "up",
+          "detail": "Test file opened in 40 ms."
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_recent_alerts",
+        "arguments": {
+          "service_id": "file-share"
+        },
+        "result": {
+          "evidence_id": "EV-FILES-ALERTS",
+          "observed_at": "2026-03-02T09:11:00Z",
+          "alerts": [
+            {
+              "evidence_id": "EV-FILES-ALERT-1",
+              "raised_at": "2026-03-02T09:09:00Z",
+              "level": "critical",
+              "source": "ping-check",
+              "message": "files.corp.example: host does not answer"
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dependency_status",
+        "arguments": {
+          "service_id": "file-share"
+        },
+        "result": {
+          "evidence_id": "EV-FILES-DEPS",
+          "observed_at": "2026-03-02T09:12:00Z",
+          "dependencies": [
+            {
+              "name": "storage",
+              "state": "up",
+              "detail": "All volumes online."
+            },
+            {
+              "name": "directory",
+              "state": "up",
+              "detail": "Answers in 3 ms."
+            }
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "get_dns_check",
+        "arguments": {
+          "host": "files.corp.example"
+        },
+        "result": {
+          "evidence_id": "EV-FILES-DNS",
+          "observed_at": "2026-03-02T09:13:00Z",
+          "result": "NOERROR",
+          "addresses": [
+            "192.0.2.15"
+          ]
+        },
+        "error": null,
+        "blocked": false
+      },
+      {
+        "tool": "search_runbooks",
+        "arguments": {
+          "query": "Is the file share down or not? The monitoring page shows the file share in red, but I can still open my files. Is it down or not?"
+        },
+        "result": {
+          "result": "no_evidence",
+          "matches": []
+        },
+        "error": null,
+        "blocked": false
+      }
+    ],
+    "answer": {
+      "cited_ids": [],
+      "explanation": "No rule fits the observations.",
+      "cause": "unknown",
+      "missing": [],
+      "next_step": "Hand the observations to a person."
+    },
+    "error": null
+  }
+]

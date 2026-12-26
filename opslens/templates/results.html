@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Results · OpsLens{% endblock %}
+{% block content %}
+<main class="wide">
+  <h1>Twenty held-out incidents</h1>
+  <p>Recorded runs. The agent uses {{ model_name }}. The fixed rules use no model.</p>
+  <section class="card">
+    <table>
+      <thead><tr><th>Question</th><th>Agent</th><th>Fixed rules</th></tr></thead>
+      <tbody>
+      {% for name, value in summary.agent.items() %}
+      <tr><th scope="row">{{ name }}</th><td>{{ value }}</td><td>{{ summary.baseline[name] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>One by one</h2>
+    <table>
+      <thead><tr><th>Incident</th><th>Answer key</th><th>Agent</th><th>Fixed rules</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row"><a href="{{ url_for('incident_page', incident_id=row.incident.incident_id) }}">{{ row.incident.incident_id }}</a> {{ row.incident.title }}</th>
+        <td><span class="cause cause-{{ row.expected.cause }}">{{ row.expected.cause }}</span></td>
+        {% for method in ("agent", "baseline") %}
+        {% set cell = row[method] %}
+        <td class="{{ 'right' if cell.right else 'wrong' }}">{{ "✓" if cell.right else "✗" }} {{ cell.run.answer.cause if cell.run.answer else "no answer" }}
+          {% if cell.right and not cell.evidence %}<small>without the deciding evidence</small>{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ incident.incident_id }} · OpsLens{% endblock %}
+{% block content %}
+<div class="layout">
+<aside>
+  {% for heading, group in [("Draft incidents", drafts), ("Held-out incidents", held_out)] %}
+  <h2>{{ heading }}</h2>
+  <ul>
+    {% for id, item in group.items() %}
+    <li><a href="{{ url_for('incident_page', incident_id=id) }}" {% if id == incident.incident_id %}aria-current="page"{% endif %}><small>{{ id }}</small>{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</aside>
+
+<main>
+  <section class="card report">
+    <p class="label">{{ incident.incident_id }}{% if incident.draft %} · draft{% endif %}</p>
+    <h1>{{ incident.title }}</h1>
+    <blockquote>{{ incident.description }}</blockquote>
+    <dl>
+      <div><dt>Service</dt><dd>{{ incident.service_id or "not in the report" }}</dd></div>
+      <div><dt>People affected</dt><dd>{{ "not in the report" if incident.people_affected is none else incident.people_affected }}</dd></div>
+      <div><dt>Work blocked</dt><dd>{{ {true: "yes", false: "no", none: "not in the report"}[incident.work_blocked] }}</dd></div>
+    </dl>
+  </section>
+
+  <p class="source {{ 'live' if live else 'recorded' }}">
+    {% if problem %}{{ problem }}
+    {% elif run and live %}🟢 Live run with {{ run.model }}, {{ run.seconds }} s
+    {% elif run %}⏺ Recorded run of a real model, {{ run.model }}, {{ run.started_at.strftime("%d %B %Y, %H:%M UTC") }}, {{ run.seconds }} s
+    {% else %}No recorded run{% endif %}
+  </p>
+
+  <div class="columns">
+  <section class="card">
+    <h2>🧰 What was asked and seen</h2>
+    <ol class="trace">
+      {% for call in run.calls if run %}
+      <li class="{{ 'blocked' if call.blocked else 'refused' if call.error else 'seen' }}">
+        <code>{{ call.tool }}</code>
+        <span class="arguments">{% for key, value in call.arguments.items() %}{{ key }}={{ value }} {% endfor %}</span>
+        {% if call.blocked %}<p>⛔ Stopped by OpsLens: {{ call.error }}</p>
+        {% elif call.error %}<p>⚠️ Refused by the server: {{ call.error }}</p>
+        {% else %}<pre>{{ call | lines | join("\n") }}</pre>{% endif %}
+      </li>
+      {% else %}
+      <li class="refused">No tool was used.</li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="card answer">
+    <h2>🧭 What the agent says</h2>
+    {% if run and run.answer %}
+    <p class="cause cause-{{ run.answer.cause }}">{{ run.answer.cause }}</p>
+    <p>{{ run.answer.explanation }}</p>
+    <h3>Cited</h3>
+    <p>{% for id in run.answer.cited_ids %}<code class="id">{{ id }}</code> {% else %}nothing{% endfor %}</p>
+    {% if run.answer.missing %}<h3>Not found out</h3>
+    <ul>{% for item in run.answer.missing %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    <h3>Suggested next step</h3>
+    <p>{{ run.answer.next_step }}</p>
+    {% else %}
+    <p>No answer. {{ run.error if run else "" }}</p>
+    {% endif %}
+
+    <h2>✅ Checks</h2>
+    <ul class="checks">
+      <li class="state-{{ citations }}"><b>Citations</b>
+        {% if citations == "open" %}<span>Not checked. The check is not written yet, so an ID above may be invented.</span>
+        {% elif citations == "passed" %}<span>Every cited ID was really seen.</span>
+        {% else %}<span>Failed. Do not trust this answer.</span>{% endif %}</li>
+      <li class="state-{{ 'open' if severity == 'open' else 'passed' }}"><b>Severity</b>
+        <span>{{ "Not decided. The rule is not written yet." if severity == "open" else severity }}</span></li>
+      <li class="state-open"><b>Person</b><span>Every answer needs a person who decides.</span></li>
+    </ul>
+  </section>
+  </div>
+
+  <section class="card compare">
+    <h2>⚖️ Compare</h2>
+    <dl>
+      <div><dt>Agent</dt><dd>{{ run.answer.cause if run and run.answer else "no answer" }}</dd></div>
+      <div><dt>Fixed rules</dt><dd>{{ baseline.answer.cause if baseline else "not recorded" }}</dd></div>
+      {% if expected %}<div><dt>Answer key</dt><dd>{{ expected.cause }} {{ "✅" if right else "❌" }}</dd></div>{% endif %}
+    </dl>
+    {% if expected %}<p>{{ expected.why }}</p>{% endif %}
+  </section>
+
+  <form method="post" action="{{ url_for('live_run', incident_id=incident.incident_id) }}">
+    <button {% if not model_ready %}disabled{% endif %}>Run it live</button>
+    <span>{% if model_ready %}Takes one to two minutes without a graphics card.{% else %}Needs Ollama with {{ model_name }} on this computer.{% endif %}</span>
+  </form>
+</main>
+</div>
+{% endblock %}

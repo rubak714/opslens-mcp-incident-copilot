@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}OpsLens{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('start') }}">🔎 OpsLens</a>
+  <nav>
+    <a href="{{ url_for('start') }}">Incidents</a>
+    <a href="{{ url_for('results') }}">Results</a>
+  </nav>
+  <span class="fictional">Fictional data · tools can only read</span>
+</header>
+{% block content %}{% endblock %}
+</body>
+</html>
