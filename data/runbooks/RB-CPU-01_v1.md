@@ -7,8 +7,7 @@ status: current
 
 ## Symptoms
 
-A server is very slow or overloaded. Pages or reports take much longer than usual. Monitoring shows high CPU
-usage.
+A server is very slow or overloaded. Reports or requests take much longer than usual. The CPU usage is high.
 
 ## Safe checks
 

@@ -39,6 +39,12 @@ def test_search_says_no_evidence_instead_of_guessing(runbooks, query):
     assert found.matches == []
 
 
+def test_words_about_the_monitoring_page_are_not_a_symptom(runbooks):
+    # This sentence once found the CPU runbook, because both spoke about what "monitoring shows".
+    query = "The monitoring page shows it in red, but I can still open my files"
+    assert search(query, runbooks).result == "no_evidence"
+
+
 def test_runbooks_do_not_name_the_fictional_services(runbooks):
     # A runbook that names the broken service would give the answer away.
     text = " ".join(s.text for r in runbooks for s in r.sections).lower()
