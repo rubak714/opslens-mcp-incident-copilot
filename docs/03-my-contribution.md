@@ -48,6 +48,9 @@ Questions to decide first:
 - Does the same ID twice matter? Does `ev-files-dns` count as `EV-FILES-DNS`?
 - An ID can be real and still not support the sentence. What does this check **not** prove?
 
+When it works, run `python -m scripts.report`. It counts how many of the recorded answers pass and writes the
+number into the README. Until then, one test about these numbers fails on purpose.
+
 ## 🧪 How a test looks
 
 An example on a different topic, a ticket for a bus:
