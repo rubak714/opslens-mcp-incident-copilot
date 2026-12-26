@@ -30,6 +30,7 @@ class Incident(Record):
 class ServiceStatus(Record):
     evidence_id: str
     observed_at: AwareDatetime
+    host: str
     state: State
     detail: str
 
@@ -71,7 +72,6 @@ class DnsCheck(Record):
 
 class Service(Record):
     name: str
-    host: str
     status: ServiceStatus
     alerts: AlertList
     dependencies: DependencyStatus

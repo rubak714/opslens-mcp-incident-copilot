@@ -2,10 +2,10 @@
   "services": {
     "payroll-portal": {
       "name": "Payroll portal",
-      "host": "payroll.corp.example",
       "status": {
         "evidence_id": "EV-PAYROLL-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "payroll.corp.example",
         "state": "down",
         "detail": "The check could not resolve the host name, so no connection was attempted."
       },
@@ -41,10 +41,10 @@
     },
     "staff-wiki": {
       "name": "Staff wiki",
-      "host": "wiki.corp.example",
       "status": {
         "evidence_id": "EV-WIKI-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "wiki.corp.example",
         "state": "degraded",
         "detail": "The server answers, but the TLS check fails: the certificate was valid until 2026-03-01T23:59:59Z."
       },
@@ -75,10 +75,10 @@
     },
     "order-api": {
       "name": "Order API",
-      "host": "orders.corp.example",
       "status": {
         "evidence_id": "EV-ORDER-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "orders.corp.example",
         "state": "degraded",
         "detail": "38 of the last 100 requests ended with HTTP 503."
       },
@@ -121,10 +121,10 @@
     },
     "report-server": {
       "name": "Report server",
-      "host": "reports.corp.example",
       "status": {
         "evidence_id": "EV-REPORT-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "reports.corp.example",
         "state": "degraded",
         "detail": "Answers, but the median response time is 21 s. The usual value is 1 s."
       },
@@ -155,10 +155,10 @@
     },
     "staff-sign-in": {
       "name": "Staff sign-in",
-      "host": "login.corp.example",
       "status": {
         "evidence_id": "EV-SIGNIN-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "login.corp.example",
         "state": "up",
         "detail": "Test sign-in succeeded."
       },
@@ -181,10 +181,10 @@
     },
     "file-share": {
       "name": "File share",
-      "host": "files.corp.example",
       "status": {
         "evidence_id": "EV-FILES-STATUS",
         "observed_at": "2026-03-02T09:10:00Z",
+        "host": "files.corp.example",
         "state": "up",
         "detail": "Test file opened in 40 ms."
       },

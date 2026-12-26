@@ -27,7 +27,7 @@ def test_every_evidence_id_is_unique():
 
 def test_hosts_and_addresses_are_reserved_for_documentation():
     telemetry = load_telemetry()
-    assert {service.host for service in telemetry.services.values()} == set(telemetry.dns)
+    assert {service.status.host for service in telemetry.services.values()} == set(telemetry.dns)
     for host, check in telemetry.dns.items():
         assert host.endswith(".example")
         for address in check.addresses:

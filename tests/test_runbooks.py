@@ -49,4 +49,4 @@ def test_runbooks_do_not_name_the_fictional_services(runbooks):
     # A runbook that names the broken service would give the answer away.
     text = " ".join(s.text for r in runbooks for s in r.sections).lower()
     for service_id, service in load_telemetry().services.items():
-        assert service_id not in text and service.host not in text
+        assert service_id not in text and service.status.host not in text
