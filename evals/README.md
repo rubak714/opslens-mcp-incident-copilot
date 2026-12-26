@@ -11,7 +11,9 @@ is needed.
 | `telemetry.json` | what the tools can observe |
 | `answers.json` | the expected cause, and the evidence that decides it |
 
-`deciding` is a list of groups. From each group, at least one ID must be cited.
+`deciding` is a list of groups. From each group, at least one ID must be cited. An alert can be cited alone
+or through the ID of its list. The list IDs were added after runs on the six drafts, where the model used them,
+and before any run of the agent on these incidents.
 
 | Expected cause | Incidents | What makes some of them hard |
 |---|---|---|

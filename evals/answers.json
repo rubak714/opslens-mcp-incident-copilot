@@ -6,7 +6,8 @@
       [
         "EV-H01-DNS",
         "EV-H01-ALERT-1",
-        "EV-H01-STATUS"
+        "EV-H01-STATUS",
+        "EV-H01-ALERTS"
       ]
     ],
     "why": "The name does not exist in DNS."
@@ -28,7 +29,8 @@
     "deciding": [
       [
         "EV-H03-DNS",
-        "EV-H03-ALERT-1"
+        "EV-H03-ALERT-1",
+        "EV-H03-ALERTS"
       ]
     ],
     "why": "The state 'up' is three hours old. The newer DNS check fails."
@@ -39,7 +41,8 @@
     "deciding": [
       [
         "EV-H04-STATUS",
-        "EV-H04-ALERT-1"
+        "EV-H04-ALERT-1",
+        "EV-H04-ALERTS"
       ]
     ],
     "why": "The certificate is no longer valid."
@@ -50,7 +53,8 @@
     "deciding": [
       [
         "EV-H05-STATUS",
-        "EV-H05-ALERT-2"
+        "EV-H05-ALERT-2",
+        "EV-H05-ALERTS"
       ]
     ],
     "why": "The certificate has expired. The CPU alert is from the day before and over."
@@ -61,7 +65,8 @@
     "deciding": [
       [
         "EV-H06-STATUS",
-        "EV-H06-ALERT-1"
+        "EV-H06-ALERT-1",
+        "EV-H06-ALERTS"
       ]
     ],
     "why": "The certificate was issued for a different name."
@@ -72,7 +77,8 @@
     "deciding": [
       [
         "EV-H07-DEPS",
-        "EV-H07-ALERT-1"
+        "EV-H07-ALERT-1",
+        "EV-H07-ALERTS"
       ]
     ],
     "why": "The payment gateway behind it is down."
@@ -113,7 +119,8 @@
     "deciding": [
       [
         "EV-H11-ALERT-1",
-        "EV-H11-STATUS"
+        "EV-H11-STATUS",
+        "EV-H11-ALERTS"
       ]
     ],
     "why": "The CPU is fully used."
@@ -123,7 +130,8 @@
     "cause": "cpu",
     "deciding": [
       [
-        "EV-H12-ALERT-1"
+        "EV-H12-ALERT-1",
+        "EV-H12-ALERTS"
       ]
     ],
     "why": "The processors are overloaded."
@@ -134,7 +142,8 @@
     "deciding": [
       [
         "EV-H13-STATUS",
-        "EV-H13-ALERT-1"
+        "EV-H13-ALERT-1",
+        "EV-H13-ALERTS"
       ]
     ],
     "why": "The preview job takes all processor time."
@@ -145,7 +154,8 @@
     "deciding": [
       [
         "EV-H14-ALERT-1",
-        "EV-H14-STATUS"
+        "EV-H14-STATUS",
+        "EV-H14-ALERTS"
       ]
     ],
     "why": "The disk is full. This is a clear cause, but not one of the four named ones."
@@ -156,7 +166,8 @@
     "deciding": [
       [
         "EV-H15-STATUS",
-        "EV-H15-ALERT-1"
+        "EV-H15-ALERT-1",
+        "EV-H15-ALERTS"
       ]
     ],
     "why": "The service stopped after an update. This is a clear cause, but not one of the four named ones."
@@ -169,7 +180,8 @@
         "EV-H16-STATUS"
       ],
       [
-        "EV-H16-ALERT-1"
+        "EV-H16-ALERT-1",
+        "EV-H16-ALERTS"
       ]
     ],
     "why": "Two checks from the same minute contradict each other."
