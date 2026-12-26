@@ -1,0 +1,56 @@
+[
+  {
+    "incident_id": "INC-001",
+    "draft": true,
+    "title": "Payroll portal unavailable",
+    "description": "The payroll portal does not open since this morning. The browser says the server cannot be found. Other websites work.",
+    "service_id": "payroll-portal",
+    "people_affected": 120,
+    "work_blocked": true
+  },
+  {
+    "incident_id": "INC-002",
+    "draft": true,
+    "title": "Security warning on the staff wiki",
+    "description": "When I open the staff wiki, the browser shows a security warning and says the connection is not private. It worked yesterday.",
+    "service_id": "staff-wiki",
+    "people_affected": 300,
+    "work_blocked": false
+  },
+  {
+    "incident_id": "INC-003",
+    "draft": true,
+    "title": "Orders cannot be submitted",
+    "description": "Submitting an order ends with error 503 service unavailable. Sometimes it works on the second attempt.",
+    "service_id": "order-api",
+    "people_affected": 45,
+    "work_blocked": true
+  },
+  {
+    "incident_id": "INC-004",
+    "draft": true,
+    "title": "Reports take forever",
+    "description": "Reports that normally need one minute now take twenty. The report server feels very slow and overloaded.",
+    "service_id": "report-server",
+    "people_affected": 12,
+    "work_blocked": false
+  },
+  {
+    "incident_id": "INC-005",
+    "draft": true,
+    "title": "Password problem",
+    "description": "My password does not work.",
+    "service_id": null,
+    "people_affected": null,
+    "work_blocked": null
+  },
+  {
+    "incident_id": "INC-006",
+    "draft": true,
+    "title": "Is the file share down or not?",
+    "description": "The monitoring page shows the file share in red, but I can still open my files. Is it down or not?",
+    "service_id": "file-share",
+    "people_affected": null,
+    "work_blocked": false
+  }
+]

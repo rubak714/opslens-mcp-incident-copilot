@@ -1,0 +1,270 @@
+{
+  "services": {
+    "payroll-portal": {
+      "name": "Payroll portal",
+      "host": "payroll.corp.example",
+      "status": {
+        "evidence_id": "EV-PAYROLL-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "down",
+        "detail": "The check could not resolve the host name, so no connection was attempted."
+      },
+      "alerts": {
+        "evidence_id": "EV-PAYROLL-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": [
+          {
+            "evidence_id": "EV-PAYROLL-ALERT-1",
+            "raised_at": "2026-03-02T07:42:00Z",
+            "level": "critical",
+            "source": "web-check",
+            "message": "payroll.corp.example: name could not be resolved"
+          }
+        ]
+      },
+      "dependencies": {
+        "evidence_id": "EV-PAYROLL-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "payroll-db",
+            "state": "up",
+            "detail": "Answers in 4 ms."
+          },
+          {
+            "name": "dns-resolver",
+            "state": "up",
+            "detail": "Answers queries for other names."
+          }
+        ]
+      }
+    },
+    "staff-wiki": {
+      "name": "Staff wiki",
+      "host": "wiki.corp.example",
+      "status": {
+        "evidence_id": "EV-WIKI-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "degraded",
+        "detail": "The server answers, but the TLS check fails: the certificate was valid until 2026-03-01T23:59:59Z."
+      },
+      "alerts": {
+        "evidence_id": "EV-WIKI-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": [
+          {
+            "evidence_id": "EV-WIKI-ALERT-1",
+            "raised_at": "2026-03-02T00:05:00Z",
+            "level": "critical",
+            "source": "tls-check",
+            "message": "wiki.corp.example: certificate has expired"
+          }
+        ]
+      },
+      "dependencies": {
+        "evidence_id": "EV-WIKI-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "wiki-db",
+            "state": "up",
+            "detail": "Answers in 6 ms."
+          }
+        ]
+      }
+    },
+    "order-api": {
+      "name": "Order API",
+      "host": "orders.corp.example",
+      "status": {
+        "evidence_id": "EV-ORDER-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "degraded",
+        "detail": "38 of the last 100 requests ended with HTTP 503."
+      },
+      "alerts": {
+        "evidence_id": "EV-ORDER-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": [
+          {
+            "evidence_id": "EV-ORDER-ALERT-1",
+            "raised_at": "2026-03-02T08:30:00Z",
+            "level": "warning",
+            "source": "web-check",
+            "message": "orders.corp.example: HTTP 503 rate above 10 percent"
+          },
+          {
+            "evidence_id": "EV-ORDER-ALERT-2",
+            "raised_at": "2026-03-02T08:28:00Z",
+            "level": "critical",
+            "source": "web-check",
+            "message": "stock-service: health check returns HTTP 503"
+          }
+        ]
+      },
+      "dependencies": {
+        "evidence_id": "EV-ORDER-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "order-db",
+            "state": "up",
+            "detail": "Answers in 5 ms."
+          },
+          {
+            "name": "stock-service",
+            "state": "down",
+            "detail": "Health check returns HTTP 503 since 08:28 UTC."
+          }
+        ]
+      }
+    },
+    "report-server": {
+      "name": "Report server",
+      "host": "reports.corp.example",
+      "status": {
+        "evidence_id": "EV-REPORT-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "degraded",
+        "detail": "Answers, but the median response time is 21 s. The usual value is 1 s."
+      },
+      "alerts": {
+        "evidence_id": "EV-REPORT-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": [
+          {
+            "evidence_id": "EV-REPORT-ALERT-1",
+            "raised_at": "2026-03-02T08:15:00Z",
+            "level": "warning",
+            "source": "host-metrics",
+            "message": "CPU usage at 97 percent for 15 minutes, process: report-export"
+          }
+        ]
+      },
+      "dependencies": {
+        "evidence_id": "EV-REPORT-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "report-db",
+            "state": "up",
+            "detail": "Answers in 7 ms."
+          }
+        ]
+      }
+    },
+    "staff-sign-in": {
+      "name": "Staff sign-in",
+      "host": "login.corp.example",
+      "status": {
+        "evidence_id": "EV-SIGNIN-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "up",
+        "detail": "Test sign-in succeeded."
+      },
+      "alerts": {
+        "evidence_id": "EV-SIGNIN-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": []
+      },
+      "dependencies": {
+        "evidence_id": "EV-SIGNIN-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "directory",
+            "state": "up",
+            "detail": "Answers in 3 ms."
+          }
+        ]
+      }
+    },
+    "file-share": {
+      "name": "File share",
+      "host": "files.corp.example",
+      "status": {
+        "evidence_id": "EV-FILES-STATUS",
+        "observed_at": "2026-03-02T09:10:00Z",
+        "state": "up",
+        "detail": "Test file opened in 40 ms."
+      },
+      "alerts": {
+        "evidence_id": "EV-FILES-ALERTS",
+        "observed_at": "2026-03-02T09:11:00Z",
+        "alerts": [
+          {
+            "evidence_id": "EV-FILES-ALERT-1",
+            "raised_at": "2026-03-02T09:09:00Z",
+            "level": "critical",
+            "source": "ping-check",
+            "message": "files.corp.example: host does not answer"
+          }
+        ]
+      },
+      "dependencies": {
+        "evidence_id": "EV-FILES-DEPS",
+        "observed_at": "2026-03-02T09:12:00Z",
+        "dependencies": [
+          {
+            "name": "storage",
+            "state": "up",
+            "detail": "All volumes online."
+          },
+          {
+            "name": "directory",
+            "state": "up",
+            "detail": "Answers in 3 ms."
+          }
+        ]
+      }
+    }
+  },
+  "dns": {
+    "payroll.corp.example": {
+      "evidence_id": "EV-PAYROLL-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NXDOMAIN",
+      "addresses": []
+    },
+    "wiki.corp.example": {
+      "evidence_id": "EV-WIKI-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NOERROR",
+      "addresses": [
+        "192.0.2.11"
+      ]
+    },
+    "orders.corp.example": {
+      "evidence_id": "EV-ORDER-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NOERROR",
+      "addresses": [
+        "192.0.2.12"
+      ]
+    },
+    "reports.corp.example": {
+      "evidence_id": "EV-REPORT-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NOERROR",
+      "addresses": [
+        "192.0.2.13"
+      ]
+    },
+    "login.corp.example": {
+      "evidence_id": "EV-SIGNIN-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NOERROR",
+      "addresses": [
+        "192.0.2.14"
+      ]
+    },
+    "files.corp.example": {
+      "evidence_id": "EV-FILES-DNS",
+      "observed_at": "2026-03-02T09:13:00Z",
+      "result": "NOERROR",
+      "addresses": [
+        "192.0.2.15"
+      ]
+    }
+  }
+}
