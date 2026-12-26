@@ -25,3 +25,23 @@ jobs:
       - run: pytest
       - run: python -m scripts.check_search
       - run: python -m opslens.client incident INC-001
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt -r requirements-dev.txt
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --build --wait
+      - run: curl --fail --silent http://localhost:8000/results | grep "Right cause"
+      - run: docker compose exec -T app python -m opslens.client incident INC-006
+      - if: failure()
+        run: docker compose logs --tail 60

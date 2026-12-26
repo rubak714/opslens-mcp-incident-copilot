@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # only reachable from this computer
+    environment:
+      OLLAMA_URL: http://ollama:11434
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+
+  # Only for live runs: docker compose --profile model up -d
+  ollama:
+    image: ollama/ollama:0.40.26
+    profiles: [model]
+    volumes:
+      - models:/root/.ollama
+
+volumes:
+  models:
