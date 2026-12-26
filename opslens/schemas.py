@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 State = Literal["up", "degraded", "down"]
+Cause = Literal["dns", "certificate", "dependency", "cpu", "other", "unknown"]
 
 
 class Record(BaseModel):
@@ -107,3 +108,36 @@ class RunbookMatch(Record):
 class RunbookSearch(Record):
     result: Literal["found", "no_evidence"]
     matches: list[RunbookMatch]
+
+
+class ToolCall(Record):
+    """One tool request. Either result or error is set."""
+
+    tool: str
+    arguments: dict
+    result: dict | None = None
+    error: str | None = None
+    blocked: bool = False  # stopped by OpsLens before it reached the server
+
+
+class Answer(Record):
+    """The order matters: a model writes the fields from top to bottom, evidence before cause."""
+
+    cited_ids: list[str]
+    explanation: str
+    cause: Cause
+    missing: list[str]
+    next_step: str
+
+
+class Investigation(Record):
+    """Everything that is needed to show and to judge one run later."""
+
+    incident_id: str
+    method: Literal["baseline", "agent"]
+    model: str | None
+    started_at: AwareDatetime
+    seconds: float
+    calls: list[ToolCall]
+    answer: Answer | None
+    error: str | None

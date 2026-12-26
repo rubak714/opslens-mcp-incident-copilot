@@ -5,7 +5,7 @@ import pytest
 from mcp import Client
 from mcp.server import MCPServer
 
-from opslens import client
+from opslens import checks, client
 from opslens.schemas import Incident
 from opslens.server import mcp
 
@@ -33,7 +33,7 @@ def collect(incident, server=mcp):
 
 
 def test_it_works_with_a_server_in_a_second_process():
-    calls = collect(incident(), client.SERVER)
+    calls = collect(incident(), client.server())
     assert [call.tool for call in calls] == [
         "get_service_status",
         "get_recent_alerts",
@@ -101,7 +101,7 @@ def test_the_open_severity_rule_is_shown_as_open(monkeypatch):
     def still_open(incident, status):
         raise NotImplementedError
 
-    monkeypatch.setattr(client, "severity", still_open)
+    monkeypatch.setattr(checks, "severity", still_open)
     assert "Severity: not decided" in client.report(incident(), [])
 
 
@@ -109,7 +109,7 @@ def test_a_finished_severity_rule_gets_the_report_and_the_status(monkeypatch):
     def rule(incident, status):
         return f"level for {incident.incident_id} with state {status.state}"
 
-    monkeypatch.setattr(client, "severity", rule)
+    monkeypatch.setattr(checks, "severity", rule)
     text = client.report(incident(), collect(incident()))
     assert "Severity: level for INC-TEST with state down" in text
 

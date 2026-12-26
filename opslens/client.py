@@ -8,42 +8,36 @@ import asyncio
 import json
 import sys
 import textwrap
-from dataclasses import dataclass
 from pathlib import Path
 
 from mcp import Client, MCPError, StdioServerParameters
 
-from opslens.fixtures import load_incidents
-from opslens.schemas import Incident, ServiceStatus
-from opslens.severity import severity
+from opslens.checks import OPEN, severity_level
+from opslens.fixtures import DATA, ROOT, load_incidents
+from opslens.schemas import Incident, ToolCall
 
-SERVER = StdioServerParameters(
-    command=sys.executable, args=["-m", "opslens.server"], cwd=Path(__file__).parent.parent
-)
+
+def server(folder: Path = DATA) -> StdioServerParameters:
+    """How to start the server for one set of incidents."""
+    return StdioServerParameters(
+        command=sys.executable, args=["-m", "opslens.server", str(folder)], cwd=ROOT
+    )
+
+
 TIMEOUT_SECONDS = 10
 
 
-@dataclass
-class Call:
-    """One tool call. Either result or error is set."""
-
-    tool: str
-    arguments: dict
-    result: dict | None = None
-    error: str | None = None
-
-
-async def call_tool(client: Client, tool: str, arguments: dict) -> Call:
+async def call_tool(client: Client, tool: str, arguments: dict) -> ToolCall:
     try:
         answer = await client.call_tool(tool, arguments, read_timeout_seconds=TIMEOUT_SECONDS)
     except MCPError as error:  # for example a timeout
-        return Call(tool, arguments, error=str(error))
+        return ToolCall(tool=tool, arguments=arguments, error=str(error))
     if answer.is_error:
-        return Call(tool, arguments, error=answer.content[0].text)
-    return Call(tool, arguments, result=answer.structured_content)
+        return ToolCall(tool=tool, arguments=arguments, error=answer.content[0].text)
+    return ToolCall(tool=tool, arguments=arguments, result=answer.structured_content)
 
 
-async def collect(client: Client, incident: Incident) -> list[Call]:
+async def collect(client: Client, incident: Incident) -> list[ToolCall]:
     """Ask everything that is known about the reported service, then look for a runbook."""
     calls = []
 
@@ -63,7 +57,7 @@ async def collect(client: Client, incident: Incident) -> list[Call]:
     return calls
 
 
-def describe(call: Call) -> list[str]:
+def describe(call: ToolCall) -> list[str]:
     """Turn one answer into lines that begin with the ID of what was seen."""
     r = call.result
     if call.error:
@@ -90,7 +84,7 @@ def describe(call: Call) -> list[str]:
     return lines
 
 
-def report(incident: Incident, calls: list[Call]) -> str:
+def report(incident: Incident, calls: list[ToolCall]) -> str:
     draft = " (draft)" if incident.draft else ""
     lines = [f"{incident.incident_id}{draft}: {incident.title}", incident.description, ""]
     for number, call in enumerate(calls, 1):
@@ -102,18 +96,14 @@ def report(incident: Incident, calls: list[Call]) -> str:
     missing = [name for name in names if getattr(incident, name) is None]
     lines += ["", f"Not in the report: {', '.join(missing) or 'nothing'}"]
 
-    seen = [c.result for c in calls if c.tool == "get_service_status" and c.result]
-    status = ServiceStatus.model_validate(seen[0]) if seen else None
-    try:
-        lines.append(f"Severity: {severity(incident, status)}")
-    except NotImplementedError:
-        lines.append("Severity: not decided, the rule is still open")
+    level = severity_level(incident, calls)
+    lines.append(f"Severity: {'not decided, the rule is still open' if level == OPEN else level}")
     lines.append("Cause: not decided, this version only collects evidence")
     return "\n".join(lines)
 
 
 async def run(options) -> int:
-    async with Client(SERVER) as client:
+    async with Client(server()) as client:
         if options.command == "tools":
             for tool in (await client.list_tools()).tools:
                 inputs = ", ".join(tool.input_schema["properties"])

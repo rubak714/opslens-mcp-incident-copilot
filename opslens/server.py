@@ -4,6 +4,8 @@ It reports what was observed, never what is wrong. The conclusion is the job of 
 Start it alone with: python -m opslens.server
 """
 
+import sys
+from pathlib import Path
 from typing import Annotated
 
 from mcp.server import MCPServer
@@ -11,7 +13,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from opslens.fixtures import load_telemetry
+from opslens.fixtures import DATA, load_telemetry
 from opslens.runbooks import load_runbooks, search
 from opslens.schemas import (
     AlertList,
@@ -23,7 +25,8 @@ from opslens.schemas import (
     ServiceStatus,
 )
 
-TELEMETRY = load_telemetry()
+# The folder comes from whoever starts the server. No tool can change it.
+TELEMETRY = load_telemetry(Path(sys.argv[1]) if __name__ == "__main__" and sys.argv[1:] else DATA)
 RUNBOOKS = load_runbooks()
 
 mcp = MCPServer(
@@ -62,7 +65,9 @@ def get_dependency_status(service_id: str) -> DependencyStatus:
 
 
 @read_only
-def get_dns_check(host: str) -> DnsCheck:
+def get_dns_check(
+    host: Annotated[str, Field(description="Copy it from the answer of get_service_status")],
+) -> DnsCheck:
     """Get the stored DNS result of one known host. No real DNS query is made."""
     if host not in TELEMETRY.dns:
         raise ToolError(f"Unknown host. Known: {', '.join(TELEMETRY.dns)}")
