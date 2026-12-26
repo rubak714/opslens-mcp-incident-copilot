@@ -1,0 +1,66 @@
+[
+  {
+    "question": "The browser cannot find the server for the travel portal",
+    "runbook_id": "RB-DNS-01"
+  },
+  {
+    "question": "nslookup returns NXDOMAIN for our intranet name",
+    "runbook_id": "RB-DNS-01"
+  },
+  {
+    "question": "Chrome says my connection is not private",
+    "runbook_id": "RB-CERT-01"
+  },
+  {
+    "question": "The certificate of the shop expired last night",
+    "runbook_id": "RB-CERT-01"
+  },
+  {
+    "question": "We get error 503 when we call the stock service",
+    "runbook_id": "RB-HTTP-01"
+  },
+  {
+    "question": "Checkout says service unavailable, then works again",
+    "runbook_id": "RB-HTTP-01"
+  },
+  {
+    "question": "CPU usage on the build server is at 99 percent",
+    "runbook_id": "RB-CPU-01"
+  },
+  {
+    "question": "The machine is crawling and the fans are loud",
+    "runbook_id": "RB-CPU-01"
+  },
+  {
+    "question": "My account is locked after three attempts",
+    "runbook_id": "RB-ACCOUNT-01"
+  },
+  {
+    "question": "I can't log in, it rejects my credentials",
+    "runbook_id": "RB-ACCOUNT-01"
+  },
+  {
+    "question": "VPN tunnel drops every few minutes at home",
+    "runbook_id": "RB-VPN-01"
+  },
+  {
+    "question": "Working from a hotel, I cannot reach the company network",
+    "runbook_id": "RB-VPN-01"
+  },
+  {
+    "question": "The printer on the second floor has a paper jam",
+    "runbook_id": null
+  },
+  {
+    "question": "How do I order a new laptop?",
+    "runbook_id": null
+  },
+  {
+    "question": "My emails arrive two hours late",
+    "runbook_id": null
+  },
+  {
+    "question": "The door card reader does not accept my badge",
+    "runbook_id": null
+  }
+]
