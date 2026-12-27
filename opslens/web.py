@@ -6,10 +6,10 @@ Start it with: python -m opslens.web
 import asyncio
 import threading
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, redirect, render_template, request, url_for
 from mcp import Client
 
-from opslens import agent, client, model
+from opslens import agent, client, model, reviews
 from opslens.checks import citation_state, severity_level
 from opslens.evaluation import (
     RESULTS,
@@ -35,6 +35,14 @@ RUNS = {
 one_at_a_time = threading.Lock()
 
 
+@app.before_request
+def only_own_forms():
+    # Without this, any website open in the same browser could send a form to this app.
+    origin = request.headers.get("Origin")
+    if request.method == "POST" and origin and origin != request.host_url.rstrip("/"):
+        abort(403)
+
+
 def find_incident(incident_id: str) -> Incident:
     return (DRAFTS | HELD_OUT).get(incident_id) or abort(404)
 
@@ -55,6 +63,7 @@ def show(incident: Incident, run: Investigation | None, live: bool, problem: str
         right=run and expected and right_cause(run, expected),
         citations=citation_state(run) if run else "open",
         severity=severity_level(incident, calls),
+        reviews=reviews.load(incident.incident_id),
         model_ready=model.is_ready(),
         model_name=model.MODEL,
     )
@@ -80,6 +89,16 @@ def live_run(incident_id: str):
     finally:
         one_at_a_time.release()
     return show(incident, run, live=True)
+
+
+@app.post("/incident/<incident_id>/review")
+def review(incident_id: str):
+    find_incident(incident_id)
+    verdict, note = request.form.get("verdict"), request.form.get("note", "").strip()
+    if verdict not in ("agree", "disagree") or len(note) > 500:
+        abort(400)
+    reviews.save(incident_id, verdict == "agree", note)
+    return redirect(url_for("incident_page", incident_id=incident_id))
 
 
 async def investigate(incident: Incident) -> Investigation:

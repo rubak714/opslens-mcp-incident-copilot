@@ -76,6 +76,7 @@ The four sections above are copied from https://github.com/multica-ai/andrej-kar
 - Never fill in Rubaiya's records in `docs/`, and never write that Rubaiya ran, wrote or reviewed something
   unless Rubaiya said so.
 - Tools only read the files in `data/` and `evals/`. No shell, no network, no writing.
+- Only `opslens/reviews.py` may write, and only what a person typed into the app.
 - The server must not reveal what is wrong with a service. It reports observations, each with an evidence ID.
 - `evals/` is for measuring only. Do not change a rule or a prompt because of a result there.
 - All data is fictional. Use `.example` host names and the 192.0.2.0/24 addresses.

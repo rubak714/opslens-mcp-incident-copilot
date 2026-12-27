@@ -73,8 +73,24 @@
         {% else %}<span>Failed. Do not trust this answer.</span>{% endif %}</li>
       <li class="state-{{ 'open' if severity == 'open' else 'passed' }}"><b>Severity</b>
         <span>{{ "Not decided. The rule is not written yet." if severity == "open" else severity }}</span></li>
-      <li class="state-open"><b>Person</b><span>Every answer needs a person who decides.</span></li>
+      {% if live or not reviews %}
+      <li class="state-open"><b>Person</b><span>Nobody has looked at this answer yet.</span></li>
+      {% else %}
+      <li class="state-{{ 'passed' if reviews[0].agrees else 'failed' }}"><b>Person</b>
+        <span>{{ "Agrees" if reviews[0].agrees else "Disagrees" }}, {{ reviews[0].written_at }}</span></li>
+      {% endif %}
     </ul>
+    {% if run and run.answer and not live %}
+    <form class="review" method="post" action="{{ url_for('review', incident_id=incident.incident_id) }}">
+      <label for="note">Do you agree? Why, or why not?</label>
+      <textarea id="note" name="note" rows="2" maxlength="500"></textarea>
+      <button class="agree" name="verdict" value="agree">Agree</button>
+      <button class="disagree" name="verdict" value="disagree">Disagree</button>
+    </form>
+    {% for item in reviews if item.note %}
+    <p class="note">{{ "👍" if item.agrees else "👎" }} {{ item.note }} <small>{{ item.written_at }}</small></p>
+    {% endfor %}
+    {% endif %}
   </section>
   </div>
 

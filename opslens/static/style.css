@@ -65,3 +65,10 @@ td small { display: block; color: var(--soft); }
   aside { order: 2; border: 0; }
   .fictional { margin-left: 0; }
 }
+.review { margin-top: 1rem; }
+.review label { display: block; font-size: .9rem; color: var(--soft); }
+.review textarea { width: 100%; margin: .3rem 0 .6rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.agree { background: var(--seen); }
+.disagree { background: var(--blocked); }
+.note { margin: .8rem 0 0; overflow-wrap: anywhere; }
+.note small { color: var(--soft); }

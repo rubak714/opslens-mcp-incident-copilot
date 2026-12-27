@@ -2,12 +2,13 @@ import re
 
 import pytest
 
-from opslens import checks, model, web
+from opslens import checks, model, reviews, web
 from opslens.schemas import Answer, Investigation
 
 
 @pytest.fixture
-def page(monkeypatch):
+def page(monkeypatch, tmp_path):
+    monkeypatch.setattr(reviews, "FILE", str(tmp_path / "reviews.db"))
     monkeypatch.setattr(model, "is_ready", lambda: False)
     return web.app.test_client()
 
@@ -70,3 +71,30 @@ def test_a_live_run_is_shown_as_live(page, monkeypatch):
 def test_only_one_live_run_at_a_time(page):
     with web.one_at_a_time:
         assert page.post("/incident/HELD-01").status_code == 409
+
+
+def test_a_person_can_disagree_and_the_old_opinion_stays_visible(page):
+    url = "/incident/HELD-17"
+    assert "Nobody has looked at this answer yet" in page.get(url).text
+    page.post(f"{url}/review", data={"verdict": "agree", "note": "looks fine"})
+    page.post(f"{url}/review", data={"verdict": "disagree", "note": "<b>everything is up</b>"})
+    text = page.get(url).text
+    assert "Disagrees" in text
+    assert "looks fine" in text
+    assert "<b>everything" not in text
+
+
+@pytest.mark.parametrize(
+    "data", [{}, {"verdict": "maybe"}, {"verdict": "agree", "note": "x" * 501}]
+)
+def test_a_review_without_a_clear_verdict_is_refused(page, data):
+    assert page.post("/incident/HELD-17/review", data=data).status_code == 400
+    assert reviews.load("HELD-17") == []
+
+
+def test_another_website_cannot_send_a_review(page):
+    headers = {"Origin": "https://somewhere.example"}
+    data = {"verdict": "agree"}
+    assert page.post("/incident/HELD-17/review", data=data, headers=headers).status_code == 403
+    own = {"Origin": "http://localhost"}
+    assert page.post("/incident/HELD-17/review", data=data, headers=own).status_code == 302

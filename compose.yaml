@@ -6,6 +6,8 @@ services:
     environment:
       OLLAMA_URL: http://ollama:11434
     read_only: true
+    volumes:
+      - reviews:/reviews
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 512m
@@ -18,4 +20,5 @@ services:
       - models:/root/.ollama
 
 volumes:
+  reviews:
   models:
