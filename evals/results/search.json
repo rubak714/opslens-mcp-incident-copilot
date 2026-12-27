@@ -1,0 +1,214 @@
+{
+  "model": "nomic-embed-text",
+  "limit": 0.617,
+  "answers": [
+    {
+      "question": "Nobody in the office can reach the intranet by its name, but the IP address works",
+      "runbook_id": "RB-DNS-01",
+      "words": null,
+      "meaning": "RB-VPN-01",
+      "nearest": "RB-VPN-01",
+      "closeness": 0.679
+    },
+    {
+      "question": "My colleague sent me a link and my computer has never heard of that address",
+      "runbook_id": "RB-DNS-01",
+      "words": null,
+      "meaning": "RB-DNS-01",
+      "nearest": "RB-DNS-01",
+      "closeness": 0.619
+    },
+    {
+      "question": "The new subdomain is not known anywhere yet",
+      "runbook_id": "RB-DNS-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-DNS-01",
+      "closeness": 0.615
+    },
+    {
+      "question": "There is a red padlock crossed out next to the address",
+      "runbook_id": "RB-CERT-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CERT-01",
+      "closeness": 0.579
+    },
+    {
+      "question": "Firefox warns me that attackers might be trying to steal my information",
+      "runbook_id": "RB-CERT-01",
+      "words": null,
+      "meaning": "RB-CERT-01",
+      "nearest": "RB-CERT-01",
+      "closeness": 0.656
+    },
+    {
+      "question": "The site identity has run out since Monday, says the security team",
+      "runbook_id": "RB-CERT-01",
+      "words": "RB-CERT-01",
+      "meaning": null,
+      "nearest": "RB-DNS-01",
+      "closeness": 0.608
+    },
+    {
+      "question": "The shop tells customers to come back later, and after a refresh it is fine",
+      "runbook_id": "RB-HTTP-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-DNS-01",
+      "closeness": 0.593
+    },
+    {
+      "question": "Our app gets 503 from the invoice interface every few minutes",
+      "runbook_id": "RB-HTTP-01",
+      "words": "RB-VPN-01",
+      "meaning": null,
+      "nearest": "RB-HTTP-01",
+      "closeness": 0.592
+    },
+    {
+      "question": "Uploads are turned away because the backend is temporarily overwhelmed or missing",
+      "runbook_id": "RB-HTTP-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CPU-01",
+      "closeness": 0.587
+    },
+    {
+      "question": "One process eats all the computing power of the machine",
+      "runbook_id": "RB-CPU-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CPU-01",
+      "closeness": 0.612
+    },
+    {
+      "question": "The analysis server is so busy that even a small query needs minutes",
+      "runbook_id": "RB-CPU-01",
+      "words": "RB-DNS-01",
+      "meaning": "RB-CPU-01",
+      "nearest": "RB-CPU-01",
+      "closeness": 0.673
+    },
+    {
+      "question": "Monthly statistics normally finish by eight, today they are still running at noon",
+      "runbook_id": "RB-CPU-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CPU-01",
+      "closeness": 0.53
+    },
+    {
+      "question": "I came back from holiday and cannot get into my account",
+      "runbook_id": "RB-ACCOUNT-01",
+      "words": "RB-ACCOUNT-01",
+      "meaning": "RB-ACCOUNT-01",
+      "nearest": "RB-ACCOUNT-01",
+      "closeness": 0.636
+    },
+    {
+      "question": "It says too many attempts, try again in an hour",
+      "runbook_id": "RB-ACCOUNT-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-HTTP-01",
+      "closeness": 0.559
+    },
+    {
+      "question": "A new employee gets 'wrong user name or secret' on the first day",
+      "runbook_id": "RB-ACCOUNT-01",
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-ACCOUNT-01",
+      "closeness": 0.593
+    },
+    {
+      "question": "From my kitchen table I cannot open the company drive, the secure connection never starts",
+      "runbook_id": "RB-VPN-01",
+      "words": "RB-DNS-01",
+      "meaning": null,
+      "nearest": "RB-VPN-01",
+      "closeness": 0.588
+    },
+    {
+      "question": "The remote access client hangs at 'connecting' on the train",
+      "runbook_id": "RB-VPN-01",
+      "words": null,
+      "meaning": "RB-VPN-01",
+      "nearest": "RB-VPN-01",
+      "closeness": 0.657
+    },
+    {
+      "question": "Working remotely, I get kicked out of the company network every ten minutes",
+      "runbook_id": "RB-VPN-01",
+      "words": "RB-VPN-01",
+      "meaning": null,
+      "nearest": "RB-VPN-01",
+      "closeness": 0.598
+    },
+    {
+      "question": "The beamer in the big meeting room stays dark",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-VPN-01",
+      "closeness": 0.441
+    },
+    {
+      "question": "Please order two new keyboards for the front desk",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-ACCOUNT-01",
+      "closeness": 0.478
+    },
+    {
+      "question": "The Excel file shows numbers as dates",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CERT-01",
+      "closeness": 0.586
+    },
+    {
+      "question": "My phone does not ring for external calls",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-VPN-01",
+      "closeness": 0.544
+    },
+    {
+      "question": "Somebody deleted our shared calendar",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-DNS-01",
+      "closeness": 0.535
+    },
+    {
+      "question": "The coffee machine asks for descaling",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CPU-01",
+      "closeness": 0.565
+    },
+    {
+      "question": "How many days of holiday do I have left?",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-HTTP-01",
+      "closeness": 0.506
+    },
+    {
+      "question": "The scanner sends pages upside down",
+      "runbook_id": null,
+      "words": null,
+      "meaning": null,
+      "nearest": "RB-CERT-01",
+      "closeness": 0.535
+    }
+  ]
+}
