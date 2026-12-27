@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 170" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#0f172a">
+<title>Right and wrong causes for 20 incidents, for the agent and for the fixed rules</title>
+<rect width="1104" height="170" rx="16" fill="#f8fafc"/>
+<text x="224.0" y="46" text-anchor="middle">dns</text>
+<text x="352.0" y="46" text-anchor="middle">certificate</text>
+<text x="518.0" y="46" text-anchor="middle">dependency</text>
+<text x="684.0" y="46" text-anchor="middle">cpu</text>
+<text x="793.0" y="46" text-anchor="middle">other</text>
+<text x="921.0" y="46" text-anchor="middle">unknown</text>
+<text x="24" y="88" font-weight="700">Agent</text>
+<g><title>HELD-01: right</title><rect x="170" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M179 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-02: right</title><rect x="208" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M217 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-03: wrong</title><rect x="246" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M255 82m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-04: right</title><rect x="298" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M307 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-05: right</title><rect x="336" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M345 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-06: right</title><rect x="374" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M383 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-07: right</title><rect x="426" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M435 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-08: right</title><rect x="464" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M473 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-09: right</title><rect x="502" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M511 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-10: right</title><rect x="540" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M549 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-19: right</title><rect x="578" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M587 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-11: right</title><rect x="630" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M639 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-12: right</title><rect x="668" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M677 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-13: right</title><rect x="706" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M715 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-14: right</title><rect x="758" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M767 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-15: right</title><rect x="796" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M805 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-16: right</title><rect x="848" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M857 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-17: wrong</title><rect x="886" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M895 82m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-18: right</title><rect x="924" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M933 82l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-20: wrong</title><rect x="962" y="66" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M971 82m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<text x="1020" y="88" font-weight="700">17 of 20</text>
+<text x="24" y="138" font-weight="700">Fixed rules</text>
+<g><title>HELD-01: right</title><rect x="170" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M179 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-02: right</title><rect x="208" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M217 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-03: right</title><rect x="246" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M255 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-04: wrong</title><rect x="298" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M307 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-05: right</title><rect x="336" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M345 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-06: right</title><rect x="374" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M383 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-07: right</title><rect x="426" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M435 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-08: right</title><rect x="464" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M473 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-09: right</title><rect x="502" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M511 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-10: right</title><rect x="540" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M549 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-19: wrong</title><rect x="578" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M587 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-11: right</title><rect x="630" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M639 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-12: wrong</title><rect x="668" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M677 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-13: wrong</title><rect x="706" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M715 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-14: wrong</title><rect x="758" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M767 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-15: wrong</title><rect x="796" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M805 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-16: right</title><rect x="848" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M857 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-17: right</title><rect x="886" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M895 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-18: right</title><rect x="924" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#257de0"/><path d="M933 132l5 6 10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g><title>HELD-20: wrong</title><rect x="962" y="116" width="32" height="32" rx="6" stroke-width="2" fill="#fff" stroke="#b45309"/><path d="M971 132m1 -5l12 12m0 -12l-12 12" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></g>
+<text x="1020" y="138" font-weight="700">13 of 20</text>
+</svg>

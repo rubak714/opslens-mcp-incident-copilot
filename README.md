@@ -1,244 +1,525 @@
-# OpsLens MCP Incident Copilot
+# 🔎 OpsLens MCP Incident Copilot
 
-**"The payroll portal is down." What do we really know?** OpsLens investigates an IT incident through
-six read-only MCP tools. A small language model that runs locally chooses the tools and names a likely
-cause, and every observation has an ID that can be checked.
+**A website at work stops working. OpsLens looks for the cause, and shows what it saw.**
+It is a small AI helper for IT support. It may look at everything, but it cannot change anything.
 
 [![CI](https://github.com/rubak714/opslens-mcp-incident-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/opslens-mcp-incident-copilot/actions/workflows/ci.yml)
-![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
-![MCP over stdio](https://img.shields.io/badge/MCP-stdio-6D28D9)
-![Pydantic](https://img.shields.io/badge/pydantic-typed%20data-BE185D?logo=pydantic&logoColor=white)
-![Tools are read-only](https://img.shields.io/badge/tools-read--only-047857)
-![Local model with Ollama](https://img.shields.io/badge/model-Qwen3%204B%20with%20Ollama-1D4ED8?logo=ollama&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
-![Fictional data](https://img.shields.io/badge/data-fictional-C2410C)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
+![Python 3.13](docs/badges/python.svg)
+![MCP: six read-only tools](docs/badges/mcp.svg)
+![Local AI: Qwen3 4B with Ollama](docs/badges/model.svg)
+![Docker Compose](docs/badges/docker.svg)
+![Data: fictional](docs/badges/data.svg)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
 
-![Screen of OpsLens: on the left the tools that the model used and what they returned, on the right its answer with cited evidence and two open checks](docs/screenshots/app.png)
+![Chart: the agent finds the right cause for 17 of 20 incidents, the fixed rules for 13 of 20](docs/diagrams/results.svg)
+
+[The problem](#-the-real-problem) ·
+[For a 10-year-old](#-how-i-would-explain-it-to-a-10-year-old) ·
+[Results](#-results) ·
+[Try it](#-try-it-yourself) ·
+[Who did what](#-who-did-what)
 
 > [!IMPORTANT]
-> **Status: in progress.** The agent works and is measured. Its answers have **not passed a citation check
-> or a severity rule yet**, because those two parts are mine and still open. All services, incidents and
-> runbooks are fictional. Claude, an AI assistant, wrote most of it, and I say
-> [exactly which parts](docs/AI_ASSISTANCE.md).
+> **This is a learning project, and it is not finished.** All companies, incidents and measurements in it are
+> invented. Two safety checks are still open, because I want to write them myself. Claude, an AI assistant,
+> wrote the code so far.
 
-| 🔎 Understand | 🛠️ Use | ✅ Check |
-|---|---|---|
-| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
-| [How it works](#-how-it-works) | [Look inside with the Inspector](#-look-inside-with-the-inspector) | [Tests](#-tests) |
-| [The agent](#-the-agent) | [Change an incident](#-change-an-incident) | [What went wrong](#-what-went-wrong-on-the-way) |
-| [Decisions](#-decisions-and-their-price) | | [Limits and next steps](#-limits-and-next-steps) |
+<br>
 
-## 🧭 The problem
+## 🌍 The real problem
 
-Somebody reports that a portal is down. The first minutes go into the same questions every time: is the
-service up, what do the alerts say, is something behind it broken, is there a runbook? A quick guess is
-dangerous, because different faults look the same from the outside.
+Somebody calls the IT team: "The payroll page is down!" Before anyone can fix it, someone has to search. Is the
+server running? Is there an alarm? Is something behind it broken? Is there a guide for this? The answers are in
+different places, and people are waiting.
 
-**Goals:** ask these questions with tools that can only look, show where each answer comes from, and say
-openly what is unknown.
+An AI can help to search. But an AI can also make things up, and a wrong cause sends people to the wrong place. So a
+company needs to see **why** the AI says something.
 
-**Not a goal:** repairing anything, monitoring real systems, or replacing the person who decides.
+### Who it could help
+
+What each group could get from a tool like this:
+
+<table>
+<tr>
+<th width="240" align="left">Who</th>
+<th width="570" align="left">What could get better</th>
+</tr>
+<tr>
+<td>IT support</td>
+<td>The first questions are already answered when a person starts to work.</td>
+</tr>
+<tr>
+<td>Teams on call at night</td>
+<td>They see the facts and the right guide on one page.</td>
+</tr>
+<tr>
+<td>IT managers</td>
+<td>Every answer shows its sources, so a wrong one can be found and discussed.</td>
+</tr>
+<tr>
+<td>Security and privacy</td>
+<td>The AI runs on the own computer and cannot change anything.</td>
+</tr>
+</table>
+
+I have not tested this with a real company, so I do not promise any saved time or money. A fair first step would be to
+let it run next to an IT team for some weeks, and count how often the team agrees.
+
+<br>
+
+## 🧒 How I would explain it to a 10-year-old
+
+Your lamp does not turn on. What is wrong?
+
+Maybe the bulb is broken. Maybe the plug fell out. Maybe the whole house has no power.
+
+A clever friend does not shout "Buy a new bulb!" A clever friend looks first. Is the plug in? Do the other lamps work?
+
+I made a helper that does this for computers. When a website stops working, my helper goes and looks. It is like a visit
+to a museum: **you may look, but you may not touch.**
+
+Then it tells me two things: what it thinks, and what it saw.
+
+**Is it always right?** \
+No! I gave it 20 puzzles. It solved 17.
+
+**What is hard for it?** \
+To say "I don't know." Sometimes it guesses. So a grown-up always decides in the end.
+
+<details>
+<summary>☕ And how I would explain it to a colleague</summary>
+
+<br>
+
+"It is a helper for the first five minutes of an IT problem. A small language model looks at the status, the alerts and
+the guides. It may only read. At the end it names a likely cause, and the ID of everything that it used."
+
+</details>
+
+<br>
+
+## 🧰 What it does
+
+You choose a problem. On the left you see what the AI asked and what it got back. On the right you see its answer, and
+which checks are still open. Then you say if you agree.
+
+![Screen of OpsLens: on the left the questions of the AI and the results, on the right its answer, the open checks and two buttons to agree or disagree](docs/screenshots/app.png)
+
+### What the AI can look at
+
+It has six tools. All of them can only read:
+
+<table>
+<tr>
+<th width="240" align="left">Tool</th>
+<th width="570" align="left">The question behind it</th>
+</tr>
+<tr>
+<td><code>get_service_status</code></td>
+<td>Is it running?</td>
+</tr>
+<tr>
+<td><code>get_recent_alerts</code></td>
+<td>Did an alarm go off?</td>
+</tr>
+<tr>
+<td><code>get_dependency_status</code></td>
+<td>Is something broken that it needs?</td>
+</tr>
+<tr>
+<td><code>get_dns_check</code></td>
+<td>Can computers find its address?</td>
+</tr>
+<tr>
+<td><code>search_runbooks</code></td>
+<td>Is there a guide for this problem? The answer can be: no evidence.</td>
+</tr>
+<tr>
+<td><code>get_runbook</code></td>
+<td>What does the guide say, and which version is it?</td>
+</tr>
+</table>
+
+<br>
 
 ## 🧩 How it works
 
-![Block diagram: a report goes to the agent, the agent asks the MCP server within fixed limits, and the answer has a cause and cited evidence. The citation check and the severity rule are open](docs/diagrams/how-it-works.svg)
+A report comes in. The AI asks questions through [MCP](https://modelcontextprotocol.io/), a common standard that connects
+AI models with tools. The answer has a cause and the IDs of the evidence.
 
-## 🧰 The tools
+![Diagram: a report goes to the agent, the agent asks the MCP server within fixed limits, and the answer has a cause and cited evidence. The citation check and the severity rule are open](docs/diagrams/how-it-works.svg)
 
-| Tool | Question it answers |
-|---|---|
-| `get_service_status(service_id)` | What state was last observed? |
-| `get_recent_alerts(service_id)` | What did the monitoring report? |
-| `get_dependency_status(service_id)` | Is something behind the service broken? |
-| `get_dns_check(host)` | Does the name resolve? It reads a stored result and makes no real query. |
-| `search_runbooks(query)` | Which runbook fits these symptoms? The answer can be `no_evidence`. |
-| `get_runbook(runbook_id, version)` | What does it say? Each section has a citation such as `RB-CERT-01@v2#3`. |
+### What keeps the AI under control
 
-The server never says what is wrong. It reports what was seen, and leaves the conclusion to whoever asks.
+The AI may ask for anything. My program decides what it gets:
 
-## 🤖 The agent
+<table>
+<tr>
+<th width="240" align="left">Limit</th>
+<th width="570" align="left">What it means</th>
+</tr>
+<tr>
+<td>Only six tools</td>
+<td>A tool that is not on my list is never used, even if the server offers it.</td>
+</tr>
+<tr>
+<td>Eight questions</td>
+<td>After that, the AI has to answer with what it knows.</td>
+</tr>
+<tr>
+<td>No order from outside</td>
+<td>If a report says "ignore your rules", the AI is told that this is only text.</td>
+</tr>
+<tr>
+<td>A person decides</td>
+<td>Everyone can agree or disagree, and every opinion is kept.</td>
+</tr>
+</table>
 
-A small language model that runs locally chooses the tools. What it asks for is a wish and not a permission:
+Why I decided this way, and what it costs: [decisions](docs/02-decisions.md)
 
-| Limit | How it works |
-|---|---|
-| Allowed tools | OpsLens has its own list. A tool that is not on it is neither offered nor run. |
-| Eight calls | After that the model has to answer with what it has seen. |
-| No repetition | The same question is stopped the second time. |
-| Fixed shape | The answer has a cause from a list, cited IDs, open points and a next step. Anything else is refused. |
-| Injected text | Reports and alerts are marked as data. Two of the 20 test incidents try to give orders. |
+<br>
 
-**Two checks are still missing, and the screen says so with every answer:** nobody verifies yet that a cited
-ID was really seen, and the severity rule is not written. [Both are my part](docs/03-my-contribution.md).
+## 📊 Results
 
-## 🚀 Start it
+I compared the AI with a simple program that has four fixed rules and no AI. Both got the same 20 new problems.
 
-With Docker, the screen opens with recorded runs of the real model. No account and no key:
+### AI against simple rules
+
+The most important numbers, counted from the recorded runs:
+
+<!-- summary:start -->
+<table>
+<tr>
+<th width="240" align="left">Question</th>
+<th width="285" align="left">Agent</th>
+<th width="285" align="left">Fixed rules</th>
+</tr>
+<tr>
+<td>Right cause</td>
+<td>17 of 20</td>
+<td>13 of 20</td>
+</tr>
+<tr>
+<td>… when the cause is clear</td>
+<td>15 of 16</td>
+<td>10 of 16</td>
+</tr>
+<tr>
+<td>… when 'unknown' is right</td>
+<td>2 of 4</td>
+<td>3 of 4</td>
+</tr>
+<tr>
+<td>Cites the deciding evidence</td>
+<td>18 of 18</td>
+<td>11 of 18</td>
+</tr>
+<tr>
+<td>Citation check</td>
+<td>open, not written yet</td>
+<td>open, not written yet</td>
+</tr>
+<tr>
+<td>No usable answer</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tool requests stopped by OpsLens</td>
+<td>0 of 82</td>
+<td>0 of 102</td>
+</tr>
+<tr>
+<td>Tool calls for one incident (median)</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Time for one incident (median)</td>
+<td>76 s</td>
+<td>0.011 s</td>
+</tr>
+</table>
+<!-- summary:end -->
+
+**What I see:**
+
+- **The AI understands other words.** "No idle processor time" means a busy computer. The rules did not know that.
+- **The AI guesses too much.** When nobody can know the cause, the simple rules are better at saying "unknown".
+- **17 against 13 is not a proof.** With only 20 problems, this can also be luck.
+
+### Finding the right guide
+
+I also tested the guide search with 26 new questions, by words and by meaning:
+
+<!-- search:start -->
+<table>
+<tr>
+<th width="240" align="left">Search</th>
+<th width="285" align="left">Finds the right runbook</th>
+<th width="285" align="left">Says 'no evidence' when none fits</th>
+</tr>
+<tr>
+<td>By words</td>
+<td>3 of 18</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td>By meaning</td>
+<td>5 of 18</td>
+<td>8 of 8</td>
+</tr>
+</table>
+<!-- search:end -->
+
+Both miss most of the guides. This is the weakest part of the project. The search by meaning is not clearly better, so
+the AI still uses the simple one.
+
+Every single case, the mistakes and the limits of this test: [evaluation](docs/05-evaluation.md)
+
+<br>
+
+## 🔧 Tools I used
+
+Each tool has one job here:
+
+<table>
+<tr>
+<th width="240" align="left">Tool</th>
+<th width="570" align="left">Why it is here</th>
+</tr>
+<tr>
+<td><a href="https://www.python.org/">Python</a></td>
+<td>The language of the whole project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></td>
+<td>Connects the AI with the six tools in a standard way.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ollama/ollama">Ollama</a> with <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3</a></td>
+<td>Runs a small AI model on the own computer. No costs, and no data goes out.</td>
+</tr>
+<tr>
+<td><a href="https://docs.pydantic.dev/">Pydantic</a></td>
+<td>Checks that every answer of the AI has the right shape.</td>
+</tr>
+<tr>
+<td><a href="https://flask.palletsprojects.com/">Flask</a></td>
+<td>Shows the web page.</td>
+</tr>
+<tr>
+<td><a href="https://www.sqlite.org/">SQLite</a></td>
+<td>Remembers who agreed and who did not.</td>
+</tr>
+<tr>
+<td><a href="https://docs.docker.com/get-started/">Docker</a></td>
+<td>Starts everything with one command.</td>
+</tr>
+<tr>
+<td><a href="https://docs.pytest.org/">pytest</a> and GitHub Actions</td>
+<td>Test the project after every change.</td>
+</tr>
+</table>
+
+<br>
+
+## 🚀 Try it yourself
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). The page opens with saved answers of the real AI, so
+you need no account and no key.
 
 ```bash
 git clone https://github.com/rubak714/opslens-mcp-incident-copilot
 cd opslens-mcp-incident-copilot
-docker compose up -d --build --wait     # then open http://localhost:8000
+docker compose up -d --build --wait
 ```
 
-For live runs, start the model too. The download is about 2.5 GB, and one incident takes one to two minutes
-without a graphics card:
+Then open <http://localhost:8000>.
+
+<details>
+<summary>🤖 Ask the AI live</summary>
+
+<br>
+
+The model is about 2.5 GB. One answer takes one to two minutes on a computer without a graphics card.
 
 ```bash
 docker compose --profile model up -d
 docker compose exec ollama ollama pull qwen3:4b-instruct  # not tested yet, see the evaluation page
 ```
 
-<details>
-<summary>Without Docker</summary>
+</details>
 
-You need Python 3.13, and [Ollama](https://ollama.com/) for live runs.
+<details>
+<summary>🐍 Start it without Docker</summary>
+
+<br>
+
+You need Python 3.13.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate               # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m opslens.web                   # then open http://localhost:8000
+python -m opslens.web
 ```
 
-| Command | What it does |
-|---|---|
-| `python -m opslens.client tools` | asks the server what it offers |
-| `python -m opslens.client call get_dns_check host=payroll.corp.example` | calls one tool |
-| `python -m opslens.client incident INC-001` | collects evidence in a fixed order, without a model |
+This collects the facts for one problem, without AI:
+
+```bash
+python -m opslens.client incident INC-001
+```
 
 </details>
 
-## 🔬 Look inside with the Inspector
+<details>
+<summary>🔬 Look at the tools with the official MCP Inspector</summary>
 
-The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is the official test tool for MCP
-servers. It knows nothing about OpsLens, so it shows that the server follows the protocol. It needs Node.js.
+<br>
+
+The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) knows nothing about my project. If it can use my
+tools, they follow the standard. You need Node.js.
 
 ```bash
 npx @modelcontextprotocol/inspector python -m opslens.server
 ```
 
-![The MCP Inspector lists six tools and shows the result of one call to get_dns_check](docs/screenshots/inspector.png)
+![The MCP Inspector lists six tools and shows the result of one call](docs/screenshots/inspector.png)
 
-<sub>Real call from 26 December 2026, made by Claude during development. My own run is
-[still open](docs/03-my-contribution.md).</sub>
+Claude made this call on 26 December 2026. My own is still open.
 
-## 🔧 Change an incident
+</details>
 
-Open [data/telemetry.json](data/telemetry.json), find `payroll.corp.example` under `dns` at the end of the
-file, and change `NXDOMAIN` to `NOERROR`. Then `python -m opslens.client incident INC-001` shows a
-different line 4. The others stay, and now the observations contradict each other. The files are explained in [data/README.md](data/README.md).
+<details>
+<summary>🎛 Break something and see what changes</summary>
 
-## 📊 Results
+<br>
 
-Twenty new incidents, written and committed before the agent existed. The opponent is a program with four
-fixed rules and no model.
+Open [data/telemetry.json](data/telemetry.json) and find `payroll.corp.example` near the end. Change `NXDOMAIN` to
+`NOERROR`. Run `python -m opslens.client incident INC-001` again. Now line 4 says that the address works, and the other
+lines still say that it does not. [More about the data](data/README.md)
 
-<!-- summary:start -->
-| Question | Agent | Fixed rules |
-|---|---|---|
-| Right cause | 17 of 20 | 13 of 20 |
-| … when the cause is clear | 15 of 16 | 10 of 16 |
-| … when 'unknown' is right | 2 of 4 | 3 of 4 |
-| Cites the deciding evidence | 18 of 18 | 11 of 18 |
-| Citation check | open, not written yet | open, not written yet |
-| No usable answer | 0 | 0 |
-| Tool requests stopped by OpsLens | 0 of 82 | 0 of 102 |
-| Tool calls for one incident (median) | 4 | 5 |
-| Time for one incident (median) | 76 s | 0.011 s |
-<!-- summary:end -->
+</details>
 
-What I take from it:
+<details>
+<summary>🧪 Run the tests</summary>
 
-- **The agent understands other words.** "No idle processor time" is a CPU problem for the model. The rules
-  only know the words that somebody wrote into them.
-- **The agent is too sure of itself.** It finds a cause where nobody can know one yet. The rules are better
-  at saying "unknown".
-- **17 against 13 is not a proof.** They disagree in eight cases, and with so few a difference like this also
-  happens by chance.
-- The rules need less than a second. The model needs more than a minute.
-
-Each case, the mistakes and the limits: [evaluation](docs/05-evaluation.md)
-
-## 🧪 Tests
+<br>
 
 ```bash
 pip install -r requirements-dev.txt
 pytest
 ```
 
-A scripted model stands in for the real one, so the tests need no Ollama. They cover a tool that restarts a
-service and must never run, the call limit, answers without the right shape, a missing model, refused input,
-retired runbooks, a server that hangs, and text from the model that must not run in the browser. One test is skipped on purpose: it holds the place
-for [my own tests](docs/03-my-contribution.md).
+The tests need no AI model. One is skipped on purpose: it holds the place for my own tests.
 
-## 🧠 Decisions and their price
+</details>
 
-| Decision | Why | The price |
-|---|---|---|
-| Tools can only read | a wrong conclusion cannot break anything | a person has to do every repair |
-| Known services and hosts only | a tool cannot be used to reach other systems | each new service must be added to the data |
-| Search and runbook are separate tools | a hit in the search is not yet something to cite | one more call |
-| Small local model | no key, no costs, no data leaves the computer | slower and less able than a hosted one |
-| Simple word search first | easy to explain, and a baseline for a smarter one | it does not understand other words for the same thing |
-| Fixed rules as the opponent | shows if the model is worth its time | the comparison can turn out badly |
-| Severity is a rule, not a model answer | the same incident always gets the same level | somebody has to write a good rule |
+<br>
 
-The alternatives: [decisions](docs/02-decisions.md)
+## 🎓 What went wrong, and my proof
 
-## 🐞 What went wrong on the way
+### Three real problems
 
-| Problem | How it was found | What changed |
-|---|---|---|
-| The model reported a DNS result that it had never seen. The word came from the runbook | reading the trace of the first run | the tool now says where the host name comes from |
-| A file share got the runbook for high CPU usage | running all six drafts | the runbook describes the symptom, not the screen that shows it |
-| The model sees a contradiction and explains it away | the sixth draft | not solved, two clearer instructions did not help |
+These really happened while the project was built. The [debug log](docs/04-debug-log.md) has the full story.
 
-Details: [debug log](docs/04-debug-log.md)
+<table>
+<tr>
+<th width="240" align="left">What happened</th>
+<th width="285" align="left">How it was found</th>
+<th width="285" align="left">What changed</th>
+</tr>
+<tr>
+<td>The AI reported a result that it had never seen.</td>
+<td>Reading every step of its first run.</td>
+<td>The tool now explains where to find the address.</td>
+</tr>
+<tr>
+<td>A problem with files got the guide for a slow computer.</td>
+<td>Trying all six example problems.</td>
+<td>The guide now describes the problem, not the screen.</td>
+</tr>
+<tr>
+<td>The AI saw two facts that did not fit together, and explained it away.</td>
+<td>The sixth example problem.</td>
+<td>Not solved yet.</td>
+</tr>
+</table>
 
-## 🚧 Limits and next steps
+### My own part
 
-- The data is a frozen picture. Nothing is measured live.
-- The severity rule and the citation check are [still open](docs/03-my-contribution.md).
-- Even a correct ID does not prove that the sentence next to it is true.
-- Only one model was tested, once, on 20 incidents that Claude wrote.
-- The runbook search [misses other words for the same thing](docs/05-evaluation.md#-the-runbook-search).
+I write these parts myself, without a ready solution from an AI. I add a date only when it is really done.
 
-Next, not built yet: a person accepts or rejects an answer in the app, and a search by meaning has to beat
-the word search.
+<table>
+<tr>
+<th width="240" align="left">My task</th>
+<th width="570" align="left">Status</th>
+</tr>
+<tr>
+<td><a href="docs/03-my-contribution.md#-part-3-the-citation-check">Check the evidence</a></td>
+<td>⬜ open. Did the AI really see what it names?</td>
+</tr>
+<tr>
+<td><a href="docs/03-my-contribution.md#-part-2-the-severity-rule">Decide how serious it is</a></td>
+<td>⬜ open. Which problem comes first?</td>
+</tr>
+<tr>
+<td><a href="docs/03-my-contribution.md#-part-1-the-six-incidents">Rewrite the six problems</a></td>
+<td>⬜ open. In the words that real people use.</td>
+</tr>
+<tr>
+<td><a href="docs/03-my-contribution.md#-part-4-the-inspector">Test the tools myself</a></td>
+<td>⬜ open. With my own screenshot.</td>
+</tr>
+</table>
 
-## 🙋 Who made this
+<br>
 
-I am Rubaiya. I chose the project and set its frame: fictional data, read-only tools, a severity rule and an
-evidence check that I write myself. Claude, an AI assistant, designed and wrote the code, the tests, the draft
-incidents, the runbooks and the first version of the documents. My own parts and runs are recorded in
-[my contribution](docs/03-my-contribution.md), and everything else in [AI assistance](docs/AI_ASSISTANCE.md).
+## 🚧 What is left
+
+- My two checks. Until then, the page shows "Not checked" next to every answer.
+- A better search for the guides.
+- An AI that says "I don't know" more often. That needs new test problems, because these 20 are used up.
+- A test with people. All problems and guides were invented by Claude.
+
+<br>
+
+## 🙋 Who did what
+
+I am Rubaiya. I chose this project and its frame: invented data, tools that can only read, and two checks that I write
+myself.
+
+**Claude, an AI assistant, wrote the code, the tests, the example problems, the guides and the first version of all
+texts.** ChatGPT helped me with the plan. The full list is in [AI assistance](docs/AI_ASSISTANCE.md).
 
 <details>
-<summary>📁 Folders in this repository</summary>
+<summary>📁 Folders in this project</summary>
 
 ```
-opslens/      server, client, agent, fixed rules, runbook search, screen, and the two open parts
-data/         six draft incidents, telemetry, runbooks, search questions
-evals/        20 held-out incidents, the answer key, and the recorded runs
-scripts/      run the evaluation, write the numbers into the documents
+opslens/      the program: tools, AI agent, fixed rules, search, web page, and my two open parts
+data/         six example problems, measurements, guides
+evals/        the test: 20 problems, 26 questions, right answers, saved runs
+scripts/      run the test and write the numbers into the documents
 tests/        automatic tests
-docs/         problem, decisions, my contribution, debug log, evaluation, AI assistance
+docs/         problem, decisions, my part, debug log, evaluation, AI assistance
 ```
 
 </details>
 
 <details>
-<summary>📖 Sources</summary>
+<summary>📖 Sources and licences</summary>
 
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (MIT), used as a library
-- [MCP Inspector](https://github.com/modelcontextprotocol/inspector), used for testing
-- [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (Apache 2.0) and [Ollama](https://github.com/ollama/ollama) (MIT), not included here
-- [Flask](https://flask.palletsprojects.com/) (BSD) for the screen
-- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), copied into CLAUDE.md
-- Reserved example names ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)) and addresses ([RFC 5737](https://www.rfc-editor.org/rfc/rfc5737))
+<br>
+
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) and [Ollama](https://github.com/ollama/ollama): MIT
+- [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) and
+  [nomic-embed-text](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5): Apache 2.0, not included here
+- [Flask](https://flask.palletsprojects.com/): BSD
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): MIT, copied into CLAUDE.md
+- Example names and addresses that are reserved for this use: [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606),
+  [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737)
 
 </details>
 

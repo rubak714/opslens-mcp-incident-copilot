@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="26" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<title>Data: fictional</title>
+<rect width="125" height="26" rx="5" fill="#B45309"/>
+<path d="M5 0H49V26H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" fill="#1E293B"/>
+<text x="24.5" y="18" fill="#fff">Data</text>
+<text x="87.0" y="18" fill="#fff">fictional</text>
+</svg>

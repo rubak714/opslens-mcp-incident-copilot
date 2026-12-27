@@ -86,6 +86,25 @@ model is worth its time.
 
 **Price:** the comparison can turn out badly for the model. It stays on the page anyway.
 
+### 9. The search by meaning is measured, but not used
+
+**Alternatives:** give it to the agent, because it sounds more modern.
+
+**Choice:** keep the word search. On [26 new questions](05-evaluation.md#-the-runbook-search), the search by meaning
+found two runbooks more. That is too little to prove anything.
+
+**Price:** both searches miss most runbooks, so this stays the weakest part.
+
+**Reconsider when:** there are more runbooks and more questions to choose a better limit.
+
+### 10. A review is only added, never changed
+
+**Alternatives:** one opinion for each answer, which the next person overwrites.
+
+**Choice:** every opinion stays, with its time. If two people disagree, that is worth knowing.
+
+**Price:** there are no names, because the app has no login. It should only run on one computer.
+
 ## Made by Rubaiya
 
 Open. The project plan asks for three of them. A copy of these lines for each one is enough:

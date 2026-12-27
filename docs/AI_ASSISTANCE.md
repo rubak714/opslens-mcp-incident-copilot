@@ -8,6 +8,7 @@ I say this openly, so that nobody has to guess: an AI assistant, Claude, did mos
 | Runbook search instead of a separate project | asked for improvements of the plan | Claude suggested it | | not yet |
 | Python code | | Claude | automatic tests, MCP Inspector | not yet |
 | Agent, fixed rules, screen, Docker | | Claude | automatic tests, a run on 20 incidents | not yet |
+| Search by meaning, reviews in the app | | Claude | automatic tests, 26 questions | not yet |
 | 20 held-out incidents and the answer key | | Claude | automatic tests | not yet |
 | Tests and the check of the search | | Claude | they run | not yet |
 | Six incidents | open | drafts by Claude | automatic tests | not yet |

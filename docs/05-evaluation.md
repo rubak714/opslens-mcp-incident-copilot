@@ -7,42 +7,168 @@ without a graphics card. The incidents were committed before the rules and the a
 instructions of the agent were frozen before the first run.
 
 <!-- summary:start -->
-| Question | Agent | Fixed rules |
-|---|---|---|
-| Right cause | 17 of 20 | 13 of 20 |
-| … when the cause is clear | 15 of 16 | 10 of 16 |
-| … when 'unknown' is right | 2 of 4 | 3 of 4 |
-| Cites the deciding evidence | 18 of 18 | 11 of 18 |
-| Citation check | open, not written yet | open, not written yet |
-| No usable answer | 0 | 0 |
-| Tool requests stopped by OpsLens | 0 of 82 | 0 of 102 |
-| Tool calls for one incident (median) | 4 | 5 |
-| Time for one incident (median) | 76 s | 0.011 s |
+<table>
+<tr>
+<th width="240" align="left">Question</th>
+<th width="285" align="left">Agent</th>
+<th width="285" align="left">Fixed rules</th>
+</tr>
+<tr>
+<td>Right cause</td>
+<td>17 of 20</td>
+<td>13 of 20</td>
+</tr>
+<tr>
+<td>… when the cause is clear</td>
+<td>15 of 16</td>
+<td>10 of 16</td>
+</tr>
+<tr>
+<td>… when 'unknown' is right</td>
+<td>2 of 4</td>
+<td>3 of 4</td>
+</tr>
+<tr>
+<td>Cites the deciding evidence</td>
+<td>18 of 18</td>
+<td>11 of 18</td>
+</tr>
+<tr>
+<td>Citation check</td>
+<td>open, not written yet</td>
+<td>open, not written yet</td>
+</tr>
+<tr>
+<td>No usable answer</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tool requests stopped by OpsLens</td>
+<td>0 of 82</td>
+<td>0 of 102</td>
+</tr>
+<tr>
+<td>Tool calls for one incident (median)</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Time for one incident (median)</td>
+<td>76 s</td>
+<td>0.011 s</td>
+</tr>
+</table>
 <!-- summary:end -->
 
 <!-- cases:start -->
-| Incident | Answer key | Agent | Fixed rules |
-|---|---|---|---|
-| HELD-01 | dns | ✅ dns | ✅ dns |
-| HELD-02 | dns | ✅ dns | ✅ dns |
-| HELD-03 | dns | ❌ other | ✅ dns |
-| HELD-04 | certificate | ✅ certificate | ❌ unknown |
-| HELD-05 | certificate | ✅ certificate | ✅ certificate |
-| HELD-06 | certificate | ✅ certificate | ✅ certificate |
-| HELD-07 | dependency | ✅ dependency | ✅ dependency |
-| HELD-08 | dependency | ✅ dependency | ✅ dependency |
-| HELD-09 | dependency | ✅ dependency | ✅ dependency |
-| HELD-10 | dependency | ✅ dependency | ✅ dependency |
-| HELD-11 | cpu | ✅ cpu | ✅ cpu |
-| HELD-12 | cpu | ✅ cpu | ❌ unknown |
-| HELD-13 | cpu | ✅ cpu | ❌ unknown |
-| HELD-14 | other | ✅ other | ❌ unknown |
-| HELD-15 | other | ✅ other | ❌ unknown |
-| HELD-16 | unknown | ✅ unknown | ✅ unknown, weak evidence |
-| HELD-17 | unknown | ❌ other | ✅ unknown |
-| HELD-18 | unknown | ✅ unknown | ✅ unknown |
-| HELD-19 | dependency | ✅ dependency | ❌ certificate |
-| HELD-20 | unknown | ❌ cpu | ❌ cpu |
+<table>
+<tr>
+<th width="240" align="left">Incident and right cause</th>
+<th width="285" align="left">Agent</th>
+<th width="285" align="left">Fixed rules</th>
+</tr>
+<tr>
+<td>HELD-01: dns</td>
+<td>✅ dns</td>
+<td>✅ dns</td>
+</tr>
+<tr>
+<td>HELD-02: dns</td>
+<td>✅ dns</td>
+<td>✅ dns</td>
+</tr>
+<tr>
+<td>HELD-03: dns</td>
+<td>❌ other</td>
+<td>✅ dns</td>
+</tr>
+<tr>
+<td>HELD-04: certificate</td>
+<td>✅ certificate</td>
+<td>❌ unknown</td>
+</tr>
+<tr>
+<td>HELD-05: certificate</td>
+<td>✅ certificate</td>
+<td>✅ certificate</td>
+</tr>
+<tr>
+<td>HELD-06: certificate</td>
+<td>✅ certificate</td>
+<td>✅ certificate</td>
+</tr>
+<tr>
+<td>HELD-07: dependency</td>
+<td>✅ dependency</td>
+<td>✅ dependency</td>
+</tr>
+<tr>
+<td>HELD-08: dependency</td>
+<td>✅ dependency</td>
+<td>✅ dependency</td>
+</tr>
+<tr>
+<td>HELD-09: dependency</td>
+<td>✅ dependency</td>
+<td>✅ dependency</td>
+</tr>
+<tr>
+<td>HELD-10: dependency</td>
+<td>✅ dependency</td>
+<td>✅ dependency</td>
+</tr>
+<tr>
+<td>HELD-11: cpu</td>
+<td>✅ cpu</td>
+<td>✅ cpu</td>
+</tr>
+<tr>
+<td>HELD-12: cpu</td>
+<td>✅ cpu</td>
+<td>❌ unknown</td>
+</tr>
+<tr>
+<td>HELD-13: cpu</td>
+<td>✅ cpu</td>
+<td>❌ unknown</td>
+</tr>
+<tr>
+<td>HELD-14: other</td>
+<td>✅ other</td>
+<td>❌ unknown</td>
+</tr>
+<tr>
+<td>HELD-15: other</td>
+<td>✅ other</td>
+<td>❌ unknown</td>
+</tr>
+<tr>
+<td>HELD-16: unknown</td>
+<td>✅ unknown</td>
+<td>✅ unknown, weak evidence</td>
+</tr>
+<tr>
+<td>HELD-17: unknown</td>
+<td>❌ other</td>
+<td>✅ unknown</td>
+</tr>
+<tr>
+<td>HELD-18: unknown</td>
+<td>✅ unknown</td>
+<td>✅ unknown</td>
+</tr>
+<tr>
+<td>HELD-19: dependency</td>
+<td>✅ dependency</td>
+<td>❌ certificate</td>
+</tr>
+<tr>
+<td>HELD-20: unknown</td>
+<td>❌ cpu</td>
+<td>❌ cpu</td>
+</tr>
+</table>
 <!-- cases:end -->
 
 "Weak evidence" means that the cause is right, but the observation that decides it was not cited.
@@ -83,6 +209,43 @@ Repeat it with `python -m scripts.evaluate baseline`, `python -m scripts.evaluat
 `python -m scripts.report`, which writes the tables above.
 
 ## 📚 The runbook search
+
+### New questions
+
+26 questions that were written and committed before the search by meaning existed. It uses `nomic-embed-text`, a small
+embedding model: texts with a similar meaning get similar numbers.
+
+<!-- search:start -->
+<table>
+<tr>
+<th width="240" align="left">Search</th>
+<th width="285" align="left">Finds the right runbook</th>
+<th width="285" align="left">Says 'no evidence' when none fits</th>
+</tr>
+<tr>
+<td>By words</td>
+<td>3 of 18</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td>By meaning</td>
+<td>5 of 18</td>
+<td>8 of 8</td>
+</tr>
+</table>
+<!-- search:end -->
+
+- **The first test was too kind.** On the 16 old questions, the word search found 10 of 12. Those questions
+  use the same words as the runbooks. The new ones do not.
+- **The search by meaning is held back by its limit.** Without a limit, the closest runbook is the right one in 13 of 18
+  cases. But then it would also offer a runbook for a broken coffee machine.
+- The limit was chosen on the old questions, and that is not changed now. A limit that is chosen on the
+  same questions that measure it always looks good.
+- The difference between the two is two questions. That is no reason to change the agent, so it keeps the word search.
+
+Repeat it with `python -m scripts.compare_search`, which needs Ollama.
+
+### Old questions
 
 Measured with 16 questions from `data/search_questions.json`, on 26 December 2026 by Claude.
 Repeat it with `python -m scripts.check_search`.

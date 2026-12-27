@@ -19,7 +19,9 @@ def anchors(page: Path) -> set[str]:
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)
 def test_local_links_lead_somewhere(page):
-    for link in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+    text = page.read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:href|src)="([^"]+)"', text)
+    for link in links:
         if link.startswith("http"):
             continue
         path, _, anchor = link.partition("#")
@@ -33,3 +35,14 @@ def test_the_numbers_come_from_the_recorded_runs(page):
     text = (ROOT / page).read_text(encoding="utf-8")
     assert "<!-- summary:start -->" in text
     assert report.fill(text) == text
+
+
+def test_the_chart_comes_from_the_recorded_runs():
+    assert report.CHART.read_text(encoding="utf-8") == report.chart()
+
+
+def test_every_table_has_the_same_width():
+    for page in PAGES:
+        text = page.read_text(encoding="utf-8")
+        for head in re.findall(r"<table>\n<tr>\n(.*?)</tr>", text, re.DOTALL):
+            assert sum(int(width) for width in re.findall(r'width="(\d+)"', head)) == 810
