@@ -58,7 +58,7 @@ What each group could get from a tool like this:
 </tr>
 <tr>
 <td>Security and privacy</td>
-<td>The AI runs on the own computer and cannot change anything.</td>
+<td>The AI runs on your own computer and cannot change anything.</td>
 </tr>
 </table>
 
@@ -81,7 +81,7 @@ to a museum: **you may look, but you may not touch.**
 Then it tells me two things: what it thinks, and what it saw.
 
 **Is it always right?** \
-No! I gave it 20 puzzles. It solved 17.
+No! It got 20 puzzles and solved 17.
 
 **What is hard for it?** \
 To say "I don't know." Sometimes it guesses. So a grown-up always decides in the end.
@@ -176,13 +176,14 @@ The AI may ask for anything. My program decides what it gets:
 </tr>
 </table>
 
-Why I decided this way, and what it costs: [decisions](docs/02-decisions.md)
+The reasons, and what each choice costs: [decisions](docs/02-decisions.md)
 
 <br>
 
 ## 📊 Results
 
-I compared the AI with a simple program that has four fixed rules and no AI. Both got the same 20 new problems.
+The AI had an opponent: a simple program with four fixed rules and no AI. Both got the same 20 new problems.
+Claude ran the test on 26 December 2026.
 
 ### AI against simple rules
 
@@ -243,7 +244,7 @@ The most important numbers, counted from the recorded runs:
 </table>
 <!-- summary:end -->
 
-**What I see:**
+**What the numbers say:**
 
 - **The AI understands other words.** "No idle processor time" means a busy computer. The rules did not know that.
 - **The AI guesses too much.** When nobody can know the cause, the simple rules are better at saying "unknown".
@@ -251,7 +252,7 @@ The most important numbers, counted from the recorded runs:
 
 ### Finding the right guide
 
-I also tested the guide search with 26 new questions, by words and by meaning:
+The guide search got 26 new questions. One version compares words, the other one compares the meaning:
 
 <!-- search:start -->
 <table>
@@ -299,7 +300,7 @@ Each tool has one job here:
 </tr>
 <tr>
 <td><a href="https://github.com/ollama/ollama">Ollama</a> with <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3</a></td>
-<td>Runs a small AI model on the own computer. No costs, and no data goes out.</td>
+<td>Runs a small AI model on your own computer. No costs, and no data goes out.</td>
 </tr>
 <tr>
 <td><a href="https://docs.pydantic.dev/">Pydantic</a></td>
@@ -311,7 +312,7 @@ Each tool has one job here:
 </tr>
 <tr>
 <td><a href="https://www.sqlite.org/">SQLite</a></td>
-<td>Remembers who agreed and who did not.</td>
+<td>Remembers every "agree" and "disagree".</td>
 </tr>
 <tr>
 <td><a href="https://docs.docker.com/get-started/">Docker</a></td>
