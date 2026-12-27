@@ -1,0 +1,106 @@
+[
+  {
+    "question": "Nobody in the office can reach the intranet by its name, but the IP address works",
+    "runbook_id": "RB-DNS-01"
+  },
+  {
+    "question": "My colleague sent me a link and my computer has never heard of that address",
+    "runbook_id": "RB-DNS-01"
+  },
+  {
+    "question": "The new subdomain is not known anywhere yet",
+    "runbook_id": "RB-DNS-01"
+  },
+  {
+    "question": "There is a red padlock crossed out next to the address",
+    "runbook_id": "RB-CERT-01"
+  },
+  {
+    "question": "Firefox warns me that attackers might be trying to steal my information",
+    "runbook_id": "RB-CERT-01"
+  },
+  {
+    "question": "The site identity has run out since Monday, says the security team",
+    "runbook_id": "RB-CERT-01"
+  },
+  {
+    "question": "The shop tells customers to come back later, and after a refresh it is fine",
+    "runbook_id": "RB-HTTP-01"
+  },
+  {
+    "question": "Our app gets 503 from the invoice interface every few minutes",
+    "runbook_id": "RB-HTTP-01"
+  },
+  {
+    "question": "Uploads are turned away because the backend is temporarily overwhelmed or missing",
+    "runbook_id": "RB-HTTP-01"
+  },
+  {
+    "question": "One process eats all the computing power of the machine",
+    "runbook_id": "RB-CPU-01"
+  },
+  {
+    "question": "The analysis server is so busy that even a small query needs minutes",
+    "runbook_id": "RB-CPU-01"
+  },
+  {
+    "question": "Monthly statistics normally finish by eight, today they are still running at noon",
+    "runbook_id": "RB-CPU-01"
+  },
+  {
+    "question": "I came back from holiday and cannot get into my account",
+    "runbook_id": "RB-ACCOUNT-01"
+  },
+  {
+    "question": "It says too many attempts, try again in an hour",
+    "runbook_id": "RB-ACCOUNT-01"
+  },
+  {
+    "question": "A new employee gets 'wrong user name or secret' on the first day",
+    "runbook_id": "RB-ACCOUNT-01"
+  },
+  {
+    "question": "From my kitchen table I cannot open the company drive, the secure connection never starts",
+    "runbook_id": "RB-VPN-01"
+  },
+  {
+    "question": "The remote access client hangs at 'connecting' on the train",
+    "runbook_id": "RB-VPN-01"
+  },
+  {
+    "question": "Working remotely, I get kicked out of the company network every ten minutes",
+    "runbook_id": "RB-VPN-01"
+  },
+  {
+    "question": "The beamer in the big meeting room stays dark",
+    "runbook_id": null
+  },
+  {
+    "question": "Please order two new keyboards for the front desk",
+    "runbook_id": null
+  },
+  {
+    "question": "The Excel file shows numbers as dates",
+    "runbook_id": null
+  },
+  {
+    "question": "My phone does not ring for external calls",
+    "runbook_id": null
+  },
+  {
+    "question": "Somebody deleted our shared calendar",
+    "runbook_id": null
+  },
+  {
+    "question": "The coffee machine asks for descaling",
+    "runbook_id": null
+  },
+  {
+    "question": "How many days of holiday do I have left?",
+    "runbook_id": null
+  },
+  {
+    "question": "The scanner sends pages upside down",
+    "runbook_id": null
+  }
+]

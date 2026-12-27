@@ -9,6 +9,7 @@ is needed.
 |---|---|
 | `incidents.json` | what a person reported |
 | `telemetry.json` | what the tools can observe |
+| `search_questions.json` | 26 questions for the runbook search, eight of them without a runbook. Written on 27 December 2026, before the search by meaning existed |
 | `answers.json` | the expected cause, and the evidence that decides it |
 
 `deciding` is a list of groups. From each group, at least one ID must be cited. An alert can be cited alone
