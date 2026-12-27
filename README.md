@@ -41,8 +41,8 @@ What each group could get from a tool like this:
 
 <table>
 <tr>
-<th width="240" align="left">Who</th>
-<th width="570" align="left">What could get better</th>
+<th width="280" align="left">Who</th>
+<th width="560" align="left">What could get better</th>
 </tr>
 <tr>
 <td>IT support</td>
@@ -111,8 +111,8 @@ It has six tools. All of them can only read:
 
 <table>
 <tr>
-<th width="240" align="left">Tool</th>
-<th width="570" align="left">The question behind it</th>
+<th width="280" align="left">Tool</th>
+<th width="560" align="left">The question behind it</th>
 </tr>
 <tr>
 <td><code>get_service_status</code></td>
@@ -155,8 +155,8 @@ The AI may ask for anything. My program decides what it gets:
 
 <table>
 <tr>
-<th width="240" align="left">Limit</th>
-<th width="570" align="left">What it means</th>
+<th width="280" align="left">Limit</th>
+<th width="560" align="left">What it means</th>
 </tr>
 <tr>
 <td>Only six tools</td>
@@ -192,9 +192,9 @@ The most important numbers, counted from the recorded runs:
 <!-- summary:start -->
 <table>
 <tr>
-<th width="240" align="left">Question</th>
-<th width="285" align="left">Agent</th>
-<th width="285" align="left">Fixed rules</th>
+<th width="280" align="left">Question</th>
+<th width="280" align="left">Agent</th>
+<th width="280" align="left">Fixed rules</th>
 </tr>
 <tr>
 <td>Right cause</td>
@@ -257,9 +257,9 @@ The guide search got 26 new questions. One version compares words, the other one
 <!-- search:start -->
 <table>
 <tr>
-<th width="240" align="left">Search</th>
-<th width="285" align="left">Finds the right runbook</th>
-<th width="285" align="left">Says 'no evidence' when none fits</th>
+<th width="280" align="left">Search</th>
+<th width="280" align="left">Finds the right runbook</th>
+<th width="280" align="left">Says 'no evidence' when none fits</th>
 </tr>
 <tr>
 <td>By words</td>
@@ -287,8 +287,8 @@ Each tool has one job here:
 
 <table>
 <tr>
-<th width="240" align="left">Tool</th>
-<th width="570" align="left">Why it is here</th>
+<th width="280" align="left">Tool</th>
+<th width="560" align="left">Why it is here</th>
 </tr>
 <tr>
 <td><a href="https://www.python.org/">Python</a></td>
@@ -428,9 +428,9 @@ These really happened while the project was built. The [debug log](docs/04-debug
 
 <table>
 <tr>
-<th width="240" align="left">What happened</th>
-<th width="285" align="left">How it was found</th>
-<th width="285" align="left">What changed</th>
+<th width="280" align="left">What happened</th>
+<th width="280" align="left">How it was found</th>
+<th width="280" align="left">What changed</th>
 </tr>
 <tr>
 <td>The AI reported a result that it had never seen.</td>
@@ -455,8 +455,8 @@ I write these parts myself, without a ready solution from an AI. I add a date on
 
 <table>
 <tr>
-<th width="240" align="left">My task</th>
-<th width="570" align="left">Status</th>
+<th width="280" align="left">My task</th>
+<th width="560" align="left">Status</th>
 </tr>
 <tr>
 <td><a href="docs/03-my-contribution.md#-part-3-the-citation-check">Check the evidence</a></td>

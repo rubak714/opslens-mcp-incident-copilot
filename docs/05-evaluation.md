@@ -9,9 +9,9 @@ instructions of the agent were frozen before the first run.
 <!-- summary:start -->
 <table>
 <tr>
-<th width="240" align="left">Question</th>
-<th width="285" align="left">Agent</th>
-<th width="285" align="left">Fixed rules</th>
+<th width="280" align="left">Question</th>
+<th width="280" align="left">Agent</th>
+<th width="280" align="left">Fixed rules</th>
 </tr>
 <tr>
 <td>Right cause</td>
@@ -64,9 +64,9 @@ instructions of the agent were frozen before the first run.
 <!-- cases:start -->
 <table>
 <tr>
-<th width="240" align="left">Incident and right cause</th>
-<th width="285" align="left">Agent</th>
-<th width="285" align="left">Fixed rules</th>
+<th width="280" align="left">Incident and right cause</th>
+<th width="280" align="left">Agent</th>
+<th width="280" align="left">Fixed rules</th>
 </tr>
 <tr>
 <td>HELD-01: dns</td>
@@ -218,9 +218,9 @@ embedding model: texts with a similar meaning get similar numbers.
 <!-- search:start -->
 <table>
 <tr>
-<th width="240" align="left">Search</th>
-<th width="285" align="left">Finds the right runbook</th>
-<th width="285" align="left">Says 'no evidence' when none fits</th>
+<th width="280" align="left">Search</th>
+<th width="280" align="left">Finds the right runbook</th>
+<th width="280" align="left">Says 'no evidence' when none fits</th>
 </tr>
 <tr>
 <td>By words</td>

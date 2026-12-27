@@ -24,7 +24,7 @@ CHART = ROOT / "docs" / "diagrams" / "results.svg"
 
 def table(head: list[str], rows: list[list[str]]) -> str:
     """HTML instead of Markdown, because only HTML can fix the width of the columns."""
-    widths = [240, 570] if len(head) == 2 else [240, 285, 285]
+    widths = [280, 560] if len(head) == 2 else [280, 280, 280]
     lines = ["<table>", "<tr>"]
     lines += [f'<th width="{w}" align="left">{text}</th>' for w, text in zip(widths, head)]
     for row in rows:

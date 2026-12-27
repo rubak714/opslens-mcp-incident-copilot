@@ -45,4 +45,4 @@ def test_every_table_has_the_same_width():
     for page in PAGES:
         text = page.read_text(encoding="utf-8")
         for head in re.findall(r"<table>\n<tr>\n(.*?)</tr>", text, re.DOTALL):
-            assert sum(int(width) for width in re.findall(r'width="(\d+)"', head)) == 810
+            assert sum(int(width) for width in re.findall(r'width="(\d+)"', head)) == 840

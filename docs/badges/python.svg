@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="117" height="26" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
-<title>Python: 3.13</title>
-<rect width="117" height="26" rx="5" fill="#1D4ED8"/>
-<path d="M5 0H65V26H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" fill="#1E293B"/>
-<text x="32.5" y="18" fill="#fff">Python</text>
-<text x="91.0" y="18" fill="#fff">3.13</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="24" role="img" aria-label="Python: 3.13"><rect width="108" height="24" rx="5" fill="#3776ab"/><path d="M5 0H61V24H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" fill="#334155"/><g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle"><text x="30.5" y="16">Python</text><text x="84.5" y="16" font-weight="bold">3.13</text></g></svg>
