@@ -24,6 +24,8 @@ from opslens.schemas import Incident, Investigation
 
 app = Flask(__name__)
 app.jinja_env.filters["lines"] = client.describe
+# scripts/build_demo.py sets this to True. The public pages are only files, so buttons cannot work.
+app.jinja_env.globals["demo"] = False
 
 DRAFTS = load_incidents(DATA)
 HELD_OUT = load_incidents(EVALS)
@@ -32,6 +34,7 @@ RUNS = {
     method: load_runs(RESULTS / f"{method}.json") | load_runs(RESULTS / f"{method}-draft.json")
     for method in ("agent", "baseline")
 }
+# Two live runs at once would share one processor, and both would crawl.
 one_at_a_time = threading.Lock()
 
 
