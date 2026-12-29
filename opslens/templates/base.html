@@ -15,6 +15,10 @@
   </nav>
   <span class="fictional">Fictional data · tools can only read</span>
 </header>
+{% if demo %}
+<p class="demo"><b>Recorded demo.</b> A real AI model solved these invented incidents on 26 December 2026. Here you see what it asked, what it saw and what it said. Nothing runs live on this page.
+<a href="https://github.com/rubak714/opslens-mcp-incident-copilot">Code and who did what</a></p>
+{% endif %}
 {% block content %}{% endblock %}
 </body>
 </html>

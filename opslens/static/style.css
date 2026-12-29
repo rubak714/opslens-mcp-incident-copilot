@@ -72,3 +72,4 @@ td small { display: block; color: var(--soft); }
 .disagree { background: var(--blocked); }
 .note { margin: .8rem 0 0; overflow-wrap: anywhere; }
 .note small { color: var(--soft); }
+.demo { margin: 0; padding: .6rem 1.5rem; background: #fef3c7; font-size: .95rem; }
