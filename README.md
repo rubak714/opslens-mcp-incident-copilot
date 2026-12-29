@@ -13,6 +13,8 @@ It is a small AI helper for IT support. It may look at everything, but it cannot
 
 ![Chart: the agent finds the right cause for 17 of 20 incidents, the fixed rules for 13 of 20](docs/diagrams/results.svg)
 
+**[▶️ Open the live demo](https://rubak714.github.io/demo/opslens/)**, with nothing to install
+
 [The problem](#-the-real-problem) ·
 [For a 10-year-old](#-how-i-would-explain-it-to-a-10-year-old) ·
 [Results](#-results) ·
@@ -20,9 +22,8 @@ It is a small AI helper for IT support. It may look at everything, but it cannot
 [Who did what](#-who-did-what)
 
 > [!IMPORTANT]
-> **This is a learning project, and it is not finished.** All companies, incidents and measurements in it are
-> invented. Two safety checks are still open, because I want to write them myself. Claude, an AI assistant,
-> wrote the code so far.
+> **This is a learning project.** All companies, incidents and measurements in it are invented. Claude, an AI
+> assistant, wrote the code. I chose the goal and the limits, and I am learning the code line by line.
 
 <br>
 
@@ -34,6 +35,37 @@ different places, and people are waiting.
 
 An AI can help to search. But an AI can also make things up, and a wrong cause sends people to the wrong place. So a
 company needs to see **why** the AI says something.
+
+### What goes wrong without a check
+
+Imagine that 120 people cannot open the payroll page. The AI says "the server is overloaded", but the address of the page is
+simply missing. The team restarts the server. Nothing gets better, and 120 people are still waiting. **A wrong answer
+that sounds sure is worse than no answer.**
+
+<table>
+<tr>
+<th width="280" align="left">What can go wrong</th>
+<th width="560" align="left">What OpsLens does about it</th>
+</tr>
+<tr>
+<td>The AI invents a source</td>
+<td>A plain rule compares every named source with what was really seen.</td>
+</tr>
+<tr>
+<td>The loudest person gets help first</td>
+<td>A plain rule decides how serious it is, the same way for everybody.</td>
+</tr>
+<tr>
+<td>The AI changes something by mistake</td>
+<td>It has no tool that can change anything.</td>
+</tr>
+</table>
+
+### Where AI helps, and where it does not
+
+**AI helps with language.** People describe one problem in a hundred ways, and fixed rules know only the words that somebody
+wrote down. **AI does not decide about safety.** "Is this source real?" and "Who gets help first?" have clear answers, so
+normal code answers them.
 
 ### Who it could help
 
@@ -101,9 +133,9 @@ the guides. It may only read. At the end it names a likely cause, and the ID of 
 ## 🧰 What it does
 
 You choose a problem. On the left you see what the AI asked and what it got back. On the right you see its answer, and
-which checks are still open. Then you say if you agree.
+the result of two safety checks. Then you say if you agree.
 
-![Screen of OpsLens: on the left the questions of the AI and the results, on the right its answer, the open checks and two buttons to agree or disagree](docs/screenshots/app.png)
+![Screen of OpsLens: on the left the questions of the AI and the results, on the right its answer, the checks and two buttons to agree or disagree](docs/screenshots/app.png)
 
 ### What the AI can look at
 
@@ -147,7 +179,7 @@ It has six tools. All of them can only read:
 A report comes in. The AI asks questions through [MCP](https://modelcontextprotocol.io/), a common standard that connects
 AI models with tools. The answer has a cause and the IDs of the evidence.
 
-![Diagram: a report goes to the agent, the agent asks the MCP server within fixed limits, and the answer has a cause and cited evidence. The citation check and the severity rule are open](docs/diagrams/how-it-works.svg)
+![Diagram: a report goes to the agent, the agent asks the MCP server within fixed limits, and the answer has a cause and cited evidence. The citation check and the severity rule look at the answer](docs/diagrams/how-it-works.svg)
 
 ### What keeps the AI under control
 
@@ -218,8 +250,8 @@ The most important numbers, counted from the recorded runs:
 </tr>
 <tr>
 <td>Citation check</td>
-<td>open, not written yet</td>
-<td>open, not written yet</td>
+<td>19 of 20 passed</td>
+<td>12 of 20 passed</td>
 </tr>
 <tr>
 <td>No usable answer</td>
@@ -246,6 +278,8 @@ The most important numbers, counted from the recorded runs:
 
 **What the numbers say:**
 
+- **The citation check stopped one of the AI's answers.** That answer named no source at all. The fixed rules name none each
+  time they say "unknown".
 - **The AI understands other words.** "No idle processor time" means a busy computer. The rules did not know that.
 - **The AI guesses too much.** When nobody can know the cause, the simple rules are better at saying "unknown".
 - **17 against 13 is not a proof.** With only 20 problems, this can also be luck.
@@ -414,7 +448,8 @@ pip install -r requirements.txt -r requirements-dev.txt
 pytest
 ```
 
-The tests need no AI model. One is skipped on purpose: it holds the place for my own tests.
+The tests need no AI model. The best ones to read first are in
+[tests/test_my_core_logic.py](tests/test_my_core_logic.py).
 
 </details>
 
@@ -451,7 +486,7 @@ These really happened while the project was built. The [debug log](docs/04-debug
 
 ### My own part
 
-I write these parts myself, without a ready solution from an AI. I add a date only when it is really done.
+Claude wrote the code. My part is to understand it, run it and explain it. I add a date only when it is really done.
 
 <table>
 <tr>
@@ -459,20 +494,20 @@ I write these parts myself, without a ready solution from an AI. I add a date on
 <th width="560" align="left">Status</th>
 </tr>
 <tr>
-<td><a href="docs/03-my-contribution.md#-part-3-the-citation-check">Check the evidence</a></td>
-<td>⬜ open. Did the AI really see what it names?</td>
+<td>Run it on my own computer</td>
+<td>⬜ open. With my own screenshots.</td>
 </tr>
 <tr>
-<td><a href="docs/03-my-contribution.md#-part-2-the-severity-rule">Decide how serious it is</a></td>
-<td>⬜ open. Which problem comes first?</td>
+<td>Explain the two safety rules</td>
+<td>⬜ open. Line by line, without notes.</td>
 </tr>
 <tr>
-<td><a href="docs/03-my-contribution.md#-part-1-the-six-incidents">Rewrite the six problems</a></td>
-<td>⬜ open. In the words that real people use.</td>
+<td>Change one rule and its test</td>
+<td>⬜ open. For example the number 50.</td>
 </tr>
 <tr>
 <td><a href="docs/03-my-contribution.md#-part-4-the-inspector">Test the tools myself</a></td>
-<td>⬜ open. With my own screenshot.</td>
+<td>⬜ open. With the MCP Inspector.</td>
 </tr>
 </table>
 
@@ -480,7 +515,6 @@ I write these parts myself, without a ready solution from an AI. I add a date on
 
 ## 🚧 What is left
 
-- My two checks. Until then, the page shows "Not checked" next to every answer.
 - A better search for the guides.
 - An AI that says "I don't know" more often. That needs new test problems, because these 20 are used up.
 - A test with people. All problems and guides were invented by Claude.
@@ -489,20 +523,19 @@ I write these parts myself, without a ready solution from an AI. I add a date on
 
 ## 🙋 Who did what
 
-I am Rubaiya. I chose this project and its frame: invented data, tools that can only read, and two checks that I write
-myself.
+I am Rubaiya. I chose this project and its frame: invented data, and tools that can only read.
 
 **Claude, an AI assistant, wrote the code, the tests, the example problems, the guides and the first version of all
-texts.** ChatGPT helped me with the plan. The full list is in [AI assistance](docs/AI_ASSISTANCE.md).
+texts.** The comments in the code say "I" because I learn from them. Claude wrote them for me. ChatGPT helped me with the plan. The full list is in [AI assistance](docs/AI_ASSISTANCE.md).
 
 <details>
 <summary>📁 Folders in this project</summary>
 
 ```
-opslens/      the program: tools, AI agent, fixed rules, search, web page, and my two open parts
+opslens/      the program: tools, AI agent, fixed rules, search, web page, and the two safety rules
 data/         six example problems, measurements, guides
 evals/        the test: 20 problems, 26 questions, right answers, saved runs
-scripts/      run the test and write the numbers into the documents
+scripts/      run the test, write the numbers into the documents, build the demo
 tests/        automatic tests
 docs/         problem, decisions, my part, debug log, evaluation, AI assistance
 ```

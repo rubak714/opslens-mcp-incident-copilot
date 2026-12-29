@@ -41,7 +41,7 @@ returned, and that is the job of the [citation check](03-my-contribution.md#-par
 **Observed:** for INC-004 the model cited `RB-CPU-01`. The tools return `RB-CPU-01@v1#2`, with version and
 section.
 
-**Not changed.** OpsLens shows the citation as it is, with the note that citations are not checked yet.
+**Not changed at that time.** Since 29 December, a check compares every citation with what was really seen.
 
 ## 26 December 2026, Claude: a contradiction that the model explains away
 
