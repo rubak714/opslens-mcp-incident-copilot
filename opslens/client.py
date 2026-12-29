@@ -1,6 +1,7 @@
 """The MCP client: starts the server as a second process and asks it over stdin and stdout.
 
 It collects evidence in a fixed order. It has no model and draws no conclusion.
+I use it to look at an incident myself, before I read what the AI says about it.
 """
 
 import argparse
@@ -45,6 +46,7 @@ async def collect(client: Client, incident: Incident) -> list[ToolCall]:
         calls.append(await call_tool(client, tool, arguments))
         return calls[-1].result
 
+    # Without a service name there is nothing to look up. I do not guess one.
     if incident.service_id:
         status = await ask("get_service_status", service_id=incident.service_id)
         await ask("get_recent_alerts", service_id=incident.service_id)

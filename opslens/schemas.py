@@ -1,12 +1,16 @@
 """The shape of everything OpsLens reads and returns.
 
 Every observation carries an evidence ID, so that a later statement can point to what was seen.
+
+I use classes here, because a class is like a form with fixed fields. If a field is missing or has
+the wrong type, Pydantic stops the program at once, and not three steps later in a strange place.
 """
 
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
+# Literal is a closed list. "Down" or "broken" would be refused, so a typo cannot hide.
 State = Literal["up", "degraded", "down"]
 Cause = Literal["dns", "certificate", "dependency", "cpu", "other", "unknown"]
 
@@ -23,6 +27,7 @@ class Incident(Record):
     draft: bool
     title: str
     description: str
+    # "| None" means: this may be empty. A real report often leaves something out.
     service_id: str | None
     people_affected: int | None
     work_blocked: bool | None
@@ -111,7 +116,11 @@ class RunbookSearch(Record):
 
 
 class ToolCall(Record):
-    """One tool request. Either result or error is set."""
+    """One tool request. Either result or error is set.
+
+    I keep every request, also the refused ones. Without this record, nobody could check later how
+    the AI came to its answer.
+    """
 
     tool: str
     arguments: dict

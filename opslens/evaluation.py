@@ -1,4 +1,7 @@
-"""Compares recorded investigations with the answer key."""
+"""Compares recorded investigations with the answer key.
+
+"It looks good" is not a result. So the AI and the fixed rules take the same exam, and I count.
+"""
 
 import json
 from pathlib import Path
@@ -47,6 +50,8 @@ def summarise(runs: dict[str, Investigation], answers: dict[str, dict]) -> dict[
     """Count everything. Each number keeps the total it belongs to."""
     pairs = [(run, answers[incident_id]) for incident_id, run in runs.items()]
     with_evidence = [(r, a) for r, a in pairs if a["deciding"]]
+    # I count the unclear cases separately. An AI that always guesses can look good in the total and
+    # still be dangerous when nobody can know the answer.
     clear = [(r, a) for r, a in pairs if a["cause"] != "unknown"]
     unclear = [(r, a) for r, a in pairs if a["cause"] == "unknown"]
     states = [citation_state(run) for run in runs.values()]

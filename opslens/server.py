@@ -1,6 +1,7 @@
 """The MCP server: six read-only tools over the fictional data in data/.
 
 It reports what was observed, never what is wrong. The conclusion is the job of whoever asks.
+I use MCP, because it is a common plug: any AI program that speaks MCP can use these tools.
 Start it alone with: python -m opslens.server
 """
 
@@ -34,12 +35,15 @@ mcp = MCPServer(
     instructions="Read-only tools over fictional incident data. Cite evidence IDs and citations.",
     log_level="WARNING",
 )
+# I write the read-only promise once and put it on every tool below with "@read_only". The real
+# protection is that no function in this file writes anything.
 read_only = mcp.tool(
     annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False)
 )
 
 
 def find_service(service_id: str) -> Service:
+    """Three tools need this step, so it stands here once and not three times."""
     # The answer lists what is allowed and does not repeat the input, which could be anything.
     if service_id not in TELEMETRY.services:
         raise ToolError(f"Unknown service_id. Known: {', '.join(TELEMETRY.services)}")
