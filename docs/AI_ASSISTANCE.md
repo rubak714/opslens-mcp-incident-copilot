@@ -14,7 +14,9 @@ I say this openly, so that nobody has to guess: an AI assistant, Claude, did mos
 | Six incidents | open | drafts by Claude | automatic tests | not yet |
 | Telemetry and runbooks | | Claude | automatic tests | not yet |
 | Documents, diagram, screenshot | | Claude, first version | links are tested | not yet |
-| [Severity rule, citation check and their tests](03-my-contribution.md) | open | Claude prepared the empty places | | |
+| [Severity rule, citation check and their tests](03-my-contribution.md) | first reserved, then asked Claude to write them | Claude, 29 December 2026 | automatic tests | not yet |
+| Comments in the code, written as "I" | asked for this style, to learn from it | Claude | | not yet |
+| Public demo page | asked for it | Claude | automatic test | not yet |
 
 "Not yet" changes only when I have really read or run that part. Claude drafted the texts in my voice.
 The model inside OpsLens is Qwen3, which is a different thing: it answers in the app and wrote nothing here.

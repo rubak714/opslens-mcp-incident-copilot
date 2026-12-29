@@ -105,6 +105,19 @@ found two runbooks more. That is too little to prove anything.
 
 **Price:** there are no names, because the app has no login. It should only run on one computer.
 
+### 11. Plain rules for the two safety checks
+
+From 29 December 2026.
+
+**Alternatives:** ask a second AI if the sources are real and how serious the incident is.
+
+**Choice:** two short functions. The same facts always give the same answer, and everybody can read why.
+
+**Price:** the limit of 50 people is a guess. The citation check sees an invented source, but not a real source that proves
+something else. An answer without any source fails, even if "unknown" is right.
+
+**Reconsider when:** a real team says how it sorts its incidents.
+
 ## Made by Rubaiya
 
 Open. The project plan asks for three of them. A copy of these lines for each one is enough:

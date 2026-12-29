@@ -71,8 +71,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 The four sections above are copied from https://github.com/multica-ai/andrej-karpathy-skills (MIT).
 
 - Check a change with `ruff check .`, `ruff format --check .` and `pytest`.
-- `opslens/severity.py` and `opslens/evidence.py` are reserved for Rubaiya, tests included. Give hints and
-  examples on unrelated data. Do not write a solution, also not in a comment, a test or a document.
+- Rubaiya learns from this code. Comments say why a line is there, in simple words and as "I". They never claim that
+  Rubaiya typed the code.
 - Never fill in Rubaiya's records in `docs/`, and never write that Rubaiya ran, wrote or reviewed something
   unless Rubaiya said so.
 - Tools only read the files in `data/` and `evals/`. No shell, no network, no writing.
