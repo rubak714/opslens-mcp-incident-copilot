@@ -1,6 +1,10 @@
 """The agent: a model chooses the tools, and this file decides what it may do.
 
 What the model asks for is a wish and not a permission. Every request passes check_request().
+
+Why AI helps here: people describe the same problem in a hundred different words, and a model can
+connect "it crawls" with a busy computer. Why AI alone is not enough: it can ask for anything and
+sound sure about everything. So the model thinks, and normal code sets the limits.
 """
 
 import json
@@ -24,6 +28,7 @@ ALLOWED_TOOLS = {
     "search_runbooks",
     "get_runbook",
 }
+# I stop after eight questions. A model can go round in circles, and somebody is waiting.
 MAX_CALLS = 8
 
 RULES = """You investigate one IT incident. You can only look, you cannot repair anything.
@@ -57,29 +62,38 @@ FINISH = """Now write the final answer as JSON.
 
 def check_request(tool: str, arguments: dict, calls: list[ToolCall]) -> str | None:
     """Return the reason why a request is stopped, or None if it may go to the server."""
+    # The order is on purpose: first "may it?", then "is there time left?", then "is it new?".
     if tool not in ALLOWED_TOOLS:
         return "This tool is not allowed."
     if len(calls) >= MAX_CALLS:
         return "The limit of tool calls is reached."
+    # A small model likes to repeat a question. The answer would be the same, so I save the call.
     if any((call.tool, call.arguments) == (tool, arguments) for call in calls):
         return "You already asked exactly this."
     return None
 
 
 def describe(incident: Incident) -> str:
+    # I give the model only these three fields. The other two, how many people and if work is
+    # blocked, are for the severity rule, and the model does not decide about that.
     report = incident.model_dump(include={"title", "description", "service_id"})
     return f"Incident report:\n{json.dumps(report, indent=2)}"
 
 
 async def investigate(client: Client, incident: Incident, ask=model.ask) -> Investigation:
+    # "async" lets the program wait for a slow answer without freezing.
+    # ask can be replaced from outside, so a test can play the model and needs no real one.
     started_at, start = datetime.now(UTC), time.perf_counter()
     calls: list[ToolCall] = []
     answer = error = None
     try:
         messages = await observe(client, incident, calls, ask)
+        # Two steps: first look, then answer. The schema forces the answer into fixed fields, so the
+        # program can read it and does not have to search in free text.
         messages.append({"role": "user", "content": FINISH})
         message = await ask(messages, [], Answer.model_json_schema())
         answer = Answer.model_validate_json(message["content"])
+    # A failed run is saved as a failed run. I do not hide it and I do not invent an answer.
     except model.ModelUnavailable as problem:
         error = str(problem)
     except ValidationError:
@@ -114,15 +128,17 @@ async def observe(client: Client, incident: Incident, calls: list[ToolCall], ask
         {"role": "system", "content": RULES},
         {"role": "user", "content": describe(incident)},
     ]
+    # This loop is the whole agent: ask the model, run its tools, show it the results, and again.
     while len(calls) < MAX_CALLS:
         message = await ask(messages, offered)
         messages.append(message)
         requests = message.get("tool_calls")
         if not requests:
-            break
+            break  # the model wants no more tools, so it has seen enough
         for request in requests:
             tool, arguments = request["function"]["name"], request["function"]["arguments"]
             reason = check_request(tool, arguments, calls)
+            # A refused request is answered too. Then the model can correct itself.
             if reason:
                 call = ToolCall(tool=tool, arguments=arguments, error=reason, blocked=True)
             else:

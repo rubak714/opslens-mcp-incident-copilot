@@ -21,12 +21,18 @@ STOP_WORDS = set(
 
 
 def words(text: str) -> set[str]:
+    # A set forgets doubles. I want to know which words are there, not how often.
     found = set(re.findall(r"[a-z0-9]+", text.lower())) - STOP_WORDS
     # Cut a plural "s", so that "reports" finds "report". Single letters come from "can't" or "I'm".
     return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in found if len(w) > 1}
 
 
 def parse(text: str) -> Runbook:
+    """Cut one runbook file into its header and its sections.
+
+    Every section gets its own citation. "See the guide" does not help at three in the morning,
+    "see version 1, section 2" does.
+    """
     _, header, body = text.split("---\n", 2)
     fields = dict(line.split(": ", 1) for line in header.strip().splitlines())
     sections = []
@@ -46,6 +52,7 @@ def load_runbooks() -> list[Runbook]:
 
 def search(query: str, runbooks: list[Runbook]) -> RunbookSearch:
     """Compare the query with the title and the symptoms of every current runbook."""
+    # Old versions stay out. A correct answer from an old guide can still be wrong today.
     current = [r for r in runbooks if r.status == "current"]
     texts = [words(f"{r.title} {r.sections[0].text}") for r in current]
     matches = []
@@ -64,6 +71,7 @@ def search(query: str, runbooks: list[Runbook]) -> RunbookSearch:
                 matched_words=sorted(shared),
             )
         )
+    # The minus sign turns the order around, so that the best match comes first.
     matches.sort(key=lambda match: -match.score)
     result = "found" if matches else "no_evidence"
     return RunbookSearch(result=result, matches=matches[:MAX_MATCHES])

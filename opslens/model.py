@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+# A small model, so that it runs on a normal computer and incident data never leaves the company.
 MODEL = os.environ.get("OPSLENS_MODEL", "qwen3:4b-instruct")
 TIMEOUT_SECONDS = 300  # a computer without a graphics card needs time
 
@@ -22,6 +23,7 @@ def request(path: str, body: dict | None = None, timeout: float = TIMEOUT_SECOND
             return json.load(response)
     except urllib.error.HTTPError as error:
         raise ModelUnavailable(f"Ollama answers with HTTP {error.code}") from error
+    # I turn every technical problem into one simple error, so the other files need only one check.
     except (OSError, ValueError) as error:  # not reachable, too slow, or no valid JSON
         raise ModelUnavailable(f"No answer from Ollama at {OLLAMA_URL}") from error
 
