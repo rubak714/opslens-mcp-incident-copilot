@@ -14,6 +14,14 @@
 </aside>
 
 <main>
+  {% if demo and incident.incident_id == "INC-001" %}
+  <section class="card">
+    <h1>Which system is broken, and how do we know?</h1>
+    <p><b>The problem:</b> when a system fails, people wait while the IT team searches in five places. An AI can search faster, but it can also invent a reason, and then the team repairs the wrong thing.</p>
+    <p><b>What OpsLens does:</b> the AI may look, but not touch. It has to name its evidence, and a plain rule checks that the evidence is real.</p>
+    <p><b>Try it:</b> read the first incident below, guess the cause, and then look at the answer. The <a href="{{ url_for('results') }}">results</a> also show where the AI was wrong.</p>
+  </section>
+  {% endif %}
   <section class="card report">
     <p class="label">{{ incident.incident_id }}{% if incident.draft %} · draft{% endif %}</p>
     <h1>{{ incident.title }}</h1>
@@ -70,7 +78,7 @@
       <li class="state-{{ citations }}"><b>Citations</b>
         {% if citations == "open" %}<span>Not checked. The check is not written yet, so an ID above may be invented.</span>
         {% elif citations == "passed" %}<span>Every cited ID was really seen.</span>
-        {% else %}<span>Failed. Do not trust this answer.</span>{% endif %}</li>
+        {% else %}<span>Failed. It names no source, or one that was never seen. Do not trust this answer.</span>{% endif %}</li>
       <li class="state-{{ 'open' if severity == 'open' else 'passed' }}"><b>Severity</b>
         <span>{{ "Not decided. The rule is not written yet." if severity == "open" else severity }}</span></li>
       {% if live or not reviews %}
@@ -80,7 +88,7 @@
         <span>{{ "Agrees" if reviews[0].agrees else "Disagrees" }}, {{ reviews[0].written_at }}</span></li>
       {% endif %}
     </ul>
-    {% if run and run.answer and not live %}
+    {% if run and run.answer and not live and not demo %}
     <form class="review" method="post" action="{{ url_for('review', incident_id=incident.incident_id) }}">
       <label for="note">Do you agree? Why, or why not?</label>
       <textarea id="note" name="note" rows="2" maxlength="500"></textarea>
@@ -104,10 +112,12 @@
     {% if expected %}<p>{{ expected.why }}</p>{% endif %}
   </section>
 
+  {% if not demo %}
   <form method="post" action="{{ url_for('live_run', incident_id=incident.incident_id) }}">
     <button {% if not model_ready %}disabled{% endif %}>Run it live</button>
     <span>{% if model_ready %}Takes one to two minutes without a graphics card.{% else %}Needs Ollama with {{ model_name }} on this computer.{% endif %}</span>
   </form>
+  {% endif %}
 </main>
 </div>
 {% endblock %}

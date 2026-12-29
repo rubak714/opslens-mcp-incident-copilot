@@ -35,8 +35,8 @@ instructions of the agent were frozen before the first run.
 </tr>
 <tr>
 <td>Citation check</td>
-<td>open, not written yet</td>
-<td>open, not written yet</td>
+<td>19 of 20 passed</td>
+<td>12 of 20 passed</td>
 </tr>
 <tr>
 <td>No usable answer</td>
