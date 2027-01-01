@@ -88,6 +88,14 @@
         <span>{{ "Agrees" if reviews[0].agrees else "Disagrees" }}, {{ reviews[0].written_at }}</span></li>
       {% endif %}
     </ul>
+    {% if steps %}
+    <h2>👣 The way to the answer</h2>
+    <ul class="checks">
+      {% for question, good in steps.items() %}
+      <li class="state-{{ 'passed' if good else 'failed' }}"><b>{{ "Yes" if good else "No" }}</b><span>{{ question }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     {% if run and run.answer and not live and not demo %}
     <form class="review" method="post" action="{{ url_for('review', incident_id=incident.incident_id) }}">
       <label for="note">Do you agree? Why, or why not?</label>

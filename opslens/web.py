@@ -21,6 +21,7 @@ from opslens.evaluation import (
 )
 from opslens.fixtures import DATA, EVALS, load_incidents
 from opslens.schemas import Incident, Investigation
+from opslens.trace import grade
 
 app = Flask(__name__)
 app.jinja_env.filters["lines"] = client.describe
@@ -66,6 +67,7 @@ def show(incident: Incident, run: Investigation | None, live: bool, problem: str
         right=run and expected and right_cause(run, expected),
         citations=citation_state(run) if run else "open",
         severity=severity_level(incident, calls),
+        steps=grade(run) if run else {},
         reviews=reviews.load(incident.incident_id),
         model_ready=model.is_ready(),
         model_name=model.MODEL,
@@ -80,6 +82,21 @@ def start():
 @app.get("/incident/<incident_id>")
 def incident_page(incident_id: str):
     return show(find_incident(incident_id), RUNS["agent"].get(incident_id), live=False)
+
+
+# The page is for people. This address gives the same facts to another program, for example a ticket
+# system. It only reads saved runs, so nobody can start the slow model from outside.
+@app.get("/api/incidents/<incident_id>")
+def incident_data(incident_id: str):
+    incident = find_incident(incident_id)
+    run = RUNS["agent"].get(incident_id)
+    return {
+        "incident": incident.model_dump(mode="json"),
+        "recorded_run": run.model_dump(mode="json") if run else None,
+        "citations": citation_state(run) if run else None,
+        "severity": severity_level(incident, run.calls if run else []),
+        "steps": grade(run) if run else None,
+    }
 
 
 @app.post("/incident/<incident_id>")

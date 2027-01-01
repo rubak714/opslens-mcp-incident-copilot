@@ -9,7 +9,7 @@ every time, and I must be able to explain it in one sentence.
 
 from opslens.schemas import Incident, ServiceStatus
 
-# I give this number a name, so that the rule reads like a sentence. 50 is my starting point and not
+# I give this number a name, so that the rule reads like a sentence. 50 is only a starting point and not
 # a law. Every company would choose its own number.
 MANY_PEOPLE = 50
 
