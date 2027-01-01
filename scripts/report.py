@@ -17,6 +17,7 @@ from opslens.evaluation import (
 )
 from opslens.fixtures import ROOT
 from opslens.schemas import Cause
+from opslens.trace import grade
 
 CAUSES = get_args(Cause)
 CHART = ROOT / "docs" / "diagrams" / "results.svg"
@@ -52,7 +53,20 @@ def tables() -> dict[str, str]:
         "summary": table(head, [[name, left[name], right[name]] for name in left]),
         "cases": table(["Incident and right cause", "Agent", "Fixed rules"], cases),
         "search": search_table(),
+        "steps": steps_table(agent, answers),
     }
+
+
+def steps_table(runs: dict, answers: dict) -> str:
+    """Right and wrong answers apart, to see if a weak step really warns of a wrong answer."""
+    right = [grade(run) for i, run in runs.items() if right_cause(run, answers[i])]
+    wrong = [grade(run) for i, run in runs.items() if not right_cause(run, answers[i])]
+
+    def count(grades: list[dict[str, bool]], question: str) -> str:
+        return f"{sum(g[question] for g in grades)} of {len(grades)}"
+
+    rows = [[q, count(right, q), count(wrong, q)] for q in right[0]]
+    return table(["Step", "When the answer was right", "When the answer was wrong"], rows)
 
 
 def search_table() -> str:
