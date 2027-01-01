@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-<title id="t">How OpsLens works</title><desc id="d">A report goes to the agent. A small local model chooses tools within fixed limits and asks the MCP server over stdio. The server reads fictional telemetry and versioned runbooks. The answer has a likely cause and cited evidence. The citation check and the severity rule are still open. A program with four fixed rules is the opponent in the test.</desc>
+<title id="t">How OpsLens works</title><desc id="d">A report goes to the agent. A small local model chooses tools within fixed limits and asks the MCP server over stdio. The server reads fictional telemetry and versioned runbooks. The answer has a likely cause and cited evidence. The citation check, the severity rule and the grade for the way look at the answer. A program with four fixed rules is the opponent in the test.</desc>
 <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
 <rect x="1" y="1" width="1198" height="598" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
 <rect x="30" y="90" width="210" height="130" rx="14" fill="#BE185D" stroke="none" stroke-width="2" />
