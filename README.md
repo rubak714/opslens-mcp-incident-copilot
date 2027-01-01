@@ -13,7 +13,7 @@ It is a small AI helper for IT support. It may look at everything, but it cannot
 
 ![Chart: the agent finds the right cause for 17 of 20 incidents, the fixed rules for 13 of 20](docs/diagrams/results.svg)
 
-**[▶️ Open the live demo](https://rubak714.github.io/demo/opslens/)**, with nothing to install
+**[▶️ Open the live demo](https://rubak714.github.io/demo/opslens/)**, with nothing to install · [🎓 The AI ideas in simple words](docs/06-ai-lessons.md)
 
 [The problem](#-the-real-problem) ·
 [For a 10-year-old](#-how-i-would-explain-it-to-a-10-year-old) ·
@@ -212,6 +212,40 @@ The reasons, and what each choice costs: [decisions](docs/02-decisions.md)
 
 <br>
 
+## 🧠 The AI ideas inside
+
+OpsLens is an **AI agent**: a model that chooses its next step by itself. Each lesson has an everyday picture, the place in the
+code and an interview question.
+
+<table>
+<tr>
+<th width="280" align="left">Idea</th>
+<th width="560" align="left">In simple words</th>
+</tr>
+<tr>
+<td><a href="docs/06-ai-lessons.md#1-an-agent-a-model-that-chooses-the-next-step">Agent</a></td>
+<td>A cook who tastes first, and then decides to add salt.</td>
+</tr>
+<tr>
+<td><a href="docs/06-ai-lessons.md#2-tool-calling-the-ai-fills-in-a-form">Tool calling</a></td>
+<td>A slip in a library. The librarian gets the book, not the AI.</td>
+</tr>
+<tr>
+<td><a href="docs/06-ai-lessons.md#3-mcp-one-plug-for-all-tools">MCP</a></td>
+<td>A USB port for AI tools.</td>
+</tr>
+<tr>
+<td><a href="docs/06-ai-lessons.md#4-guardrails-a-wish-is-not-a-permission">Guardrails</a></td>
+<td>The AI may wish for anything. Normal code says yes or no.</td>
+</tr>
+<tr>
+<td><a href="docs/06-ai-lessons.md#5-trace-grading-show-your-working">Trace grading</a></td>
+<td>A teacher who checks the working, not only the last number.</td>
+</tr>
+</table>
+
+<br>
+
 ## 📊 Results
 
 The AI had an opponent: a simple program with four fixed rules and no AI. Both got the same 20 new problems.
@@ -283,6 +317,16 @@ The most important numbers, counted from the recorded runs:
 - **The AI understands other words.** "No idle processor time" means a busy computer. The rules did not know that.
 - **The AI guesses too much.** When nobody can know the cause, the simple rules are better at saying "unknown".
 - **17 against 13 is not a proof.** With only 20 problems, this can also be luck.
+
+### Was the way right, too?
+
+A right answer can be luck. So plain rules also look at every step, like a teacher who wants to see the working. Here is a real
+run that went wrong:
+
+![A recorded run in four steps: the AI saw that the address does not exist and still gave the wrong answer. A plain rule notices it](docs/diagrams/one-wrong-answer.svg)
+
+The rule needs no answer key, so it could also help in daily use. It was written after these 20 runs, so it still has to prove
+itself on new ones. [All five step rules](docs/05-evaluation.md#-was-the-way-right-too)
 
 ### Finding the right guide
 
@@ -428,6 +472,19 @@ Claude made this call on 26 December 2026. My own is still open.
 </details>
 
 <details>
+<summary>🔗 Get the facts as JSON, for another program</summary>
+
+<br>
+
+While the app is running, this address gives the saved run, the checks and the step rules. It can only read:
+
+```bash
+curl http://localhost:8000/api/incidents/HELD-03
+```
+
+</details>
+
+<details>
 <summary>🎛 Break something and see what changes</summary>
 
 <br>
@@ -506,6 +563,10 @@ Claude wrote the code. My part is to understand it, run it and explain it. I add
 <td>⬜ open. For example the number 50.</td>
 </tr>
 <tr>
+<td><a href="docs/07-my-decisions.md">Make three decisions</a></td>
+<td>⬜ open. With the numbers in front of me.</td>
+</tr>
+<tr>
 <td><a href="docs/03-my-contribution.md#-part-4-the-inspector">Test the tools myself</a></td>
 <td>⬜ open. With the MCP Inspector.</td>
 </tr>
@@ -537,7 +598,7 @@ data/         six example problems, measurements, guides
 evals/        the test: 20 problems, 26 questions, right answers, saved runs
 scripts/      run the test, write the numbers into the documents, build the demo
 tests/        automatic tests
-docs/         problem, decisions, my part, debug log, evaluation, AI assistance
+docs/         problem, decisions, my part, debug log, evaluation, AI lessons, AI assistance
 ```
 
 </details>
