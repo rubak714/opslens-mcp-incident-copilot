@@ -16,6 +16,8 @@ I say this openly, so that nobody has to guess: an AI assistant, Claude, did mos
 | Documents, diagram, screenshot | | Claude, first version | links are tested | not yet |
 | [Severity rule, citation check and their tests](03-my-contribution.md) | first reserved, then asked Claude to write them | Claude, 29 December 2026 | automatic tests | not yet |
 | Comments in the code, written as "I" | asked for this style, to learn from it | Claude | | not yet |
+| Step rules, JSON address, [AI lessons](06-ai-lessons.md) | asked for richer projects and teaching material | Claude, 1 January 2027 | automatic tests | not yet |
+| [Three open decisions](07-my-decisions.md) | open | questions and numbers by Claude | | not yet |
 | Public demo page | asked for it | Claude | automatic test | not yet |
 
 "Not yet" changes only when I have really read or run that part. Claude drafted the texts in my voice.
